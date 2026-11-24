@@ -1,11 +1,12 @@
 # Bon Mot project documentation
 
-Bon Mot is a small French-learning web app built around short, approachable grammar practice games. The current experience is a home page that introduces the practice space and displays a catalog of planned games. Individual game routes currently use a shared placeholder screen.
+Bon Mot is a small French-learning web app built around short, approachable grammar practice games. The current experience is a home page that introduces the practice space and displays a catalog of planned games. The passé composé game is playable; the other game routes still use a shared placeholder screen.
 
 ## Current experience
 
 - A responsive practice-room home page with navigation, an editorial welcome area, and a game catalog.
 - Six catalog entries covering past tenses, verb forms, and grammar. Their metadata is kept in `src/data/games.ts`.
+- A playable passé composé sentence builder at `/games/passe-compose`: learners fill two blanks (subject + helper verb, then past participle) from word tiles, get a hint and a second try when wrong, and see a review at the end. Its sentences live in `src/data/passeCompose.ts`.
 - A shared game placeholder that shows a game's title, category, level, and description until its interactive experience is implemented.
 - A warm visual system documented in [DESIGN_STYLE.md](DESIGN_STYLE.md).
 
@@ -54,12 +55,11 @@ Add catalog entries in `src/data/games.ts`, following its exported `Game` interf
 
 These are proposed future features; they are not implemented yet.
 
-1. **Implement the first playable game** — Build an interactive passé composé activity with clear instructions, answer feedback, and a completion state.
-2. **Add the remaining catalog games** — Create focused activities for the imparfait, past-tense choice, present-tense conjugation, agreement, and pronouns.
-3. **Make catalog controls functional** — Filter games by category and make the browse action lead to a complete catalog view.
-4. **Add progress tracking** — Show completed activities and streaks, with progress persistence across visits.
-5. **Create a grammar reference library** — Add concise explanations and examples linked to related practice games.
-6. **Improve learning preferences** — Let learners choose difficulty and session length, and provide accessible settings for motion and presentation.
+1. **Add the remaining catalog games** — Create focused activities for the imparfait, past-tense choice, present-tense conjugation, agreement, and pronouns.
+2. **Make catalog controls functional** — Filter games by category and make the browse action lead to a complete catalog view.
+3. **Add progress tracking** — Show completed activities and streaks, with progress persistence across visits.
+4. **Create a grammar reference library** — Add concise explanations and examples linked to related practice games.
+5. **Improve learning preferences** — Let learners choose difficulty and session length, and provide accessible settings for motion and presentation.
 
 ## Design documentation
 

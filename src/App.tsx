@@ -1,7 +1,20 @@
+import type { ComponentType } from 'react';
 import HomePage from './pages/home/HomePage';
+import GamePlaceholder from './pages/games/GamePlaceholder';
+import PasseComposeGame from './pages/games/passe-compose';
+
+// Games with a playable experience. Other catalog slugs fall back to the placeholder.
+const playableGames: Record<string, ComponentType> = {
+  'passe-compose': PasseComposeGame
+};
 
 function App() {
-  return <HomePage />;
+  const match = window.location.pathname.match(/^\/games\/([^/]+)\/?$/);
+  if (!match) return <HomePage />;
+
+  const slug = decodeURIComponent(match[1]);
+  const Game = playableGames[slug];
+  return Game ? <Game /> : <GamePlaceholder gameSlug={slug} />;
 }
 
 export default App;
