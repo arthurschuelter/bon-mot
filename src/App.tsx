@@ -2,10 +2,12 @@ import type { ComponentType } from 'react';
 import HomePage from './pages/home/HomePage';
 import GamePlaceholder from './pages/games/GamePlaceholder';
 import PasseComposeGame from './pages/games/passe-compose';
+import PasseComposeMatchGame from './pages/games/passe-compose-match';
 
 // Games with a playable experience. Other catalog slugs fall back to the placeholder.
 const playableGames: Record<string, ComponentType> = {
-  'passe-compose': PasseComposeGame
+  'passe-compose': PasseComposeGame,
+  'passe-compose-match': PasseComposeMatchGame
 };
 
 function App() {

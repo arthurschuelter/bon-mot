@@ -1,12 +1,13 @@
 # Bon Mot project documentation
 
-Bon Mot is a small French-learning web app built around short, approachable grammar practice games. The current experience is a home page that introduces the practice space and displays a catalog of planned games. The passé composé game is playable; the other game routes still use a shared placeholder screen.
+Bon Mot is a small French-learning web app built around short, approachable grammar practice games. The current experience is a home page that introduces the practice space and displays a catalog of planned games. The two passé composé games are playable; the other game routes still use a shared placeholder screen.
 
 ## Current experience
 
 - A responsive practice-room home page with navigation, an editorial welcome area, and a game catalog.
-- Six catalog entries covering past tenses, verb forms, and grammar. Their metadata is kept in `src/data/games.ts`.
+- Seven catalog entries covering past tenses, verb forms, and grammar. Their metadata is kept in `src/data/games.ts`.
 - A playable passé composé sentence builder at `/games/passe-compose`: learners fill two blanks (subject + helper verb, then past participle) from word tiles, get a hint and a second try when wrong, and see a review at the end. Its sentences live in `src/data/passeCompose.ts`.
+- A playable passé composé matching game at `/games/passe-compose-match`: learners drag (or tap) conjugated verbs from a bank, including a couple of wrong forms, into the blanks of several sentences at once, check them together, and get hints and a second try for misses. Its sentences live in `src/data/passeComposeMatch.ts`.
 - A shared game placeholder that shows a game's title, category, level, and description until its interactive experience is implemented.
 - A warm visual system documented in [DESIGN_STYLE.md](DESIGN_STYLE.md).
 
