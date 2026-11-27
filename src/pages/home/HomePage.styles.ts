@@ -1,30 +1,5 @@
 import styled from 'styled-components';
 
-export const GameCardLink = styled.a`
-  min-height: 186px;
-  padding: 15px 16px 13px;
-  border: 1px solid #e8e7df;
-  border-radius: 10px;
-  background: #fffefa;
-  display: flex;
-  flex-direction: column;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    border-color: #c9d1c3;
-    box-shadow: 0 10px 24px #33351b0a;
-  }
-
-  @media (max-width: 700px) {
-    min-height: 174px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`;
-
 interface FilterChipProps {
   $selected: boolean;
 }
@@ -42,4 +17,9 @@ export const FilterChip = styled.button<FilterChipProps>`
   font-size: 10px;
   white-space: nowrap;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid ${({ $selected }) => ($selected ? '#fff' : '#536b50')};
+    outline-offset: -4px;
+  }
 `;

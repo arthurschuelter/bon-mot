@@ -1,12 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import PasseComposeGame from './PasseComposeGame';
 import { passeComposeQuestions } from '../../../data/passeCompose';
+import { topics } from '../../../data/topics';
 
 const [aller, manger] = passeComposeQuestions;
+const topic = topics.find(entry => entry.slug === 'passe-compose')!;
 
 function startGame(questions = [aller]) {
-  render(<PasseComposeGame questions={questions} />);
+  render(<PasseComposeGame topic={topic} questions={questions} />);
   userEvent.click(screen.getByRole('button', { name: /start/i }));
 }
 
@@ -26,6 +28,8 @@ test('builds a correct sentence on the first try', () => {
   expect(screen.getByRole('heading', { name: /bien joué/i })).toBeInTheDocument();
   expect(screen.getByText(/1 on the first try/i)).toBeInTheDocument();
   expect(screen.getByText('First try')).toBeInTheDocument();
+  const results = within(screen.getByRole('region', { name: /bien joué/i }));
+  expect(results.getByRole('link', { name: /back to passé composé/i })).toHaveAttribute('href', '/topics/passe-compose');
 });
 
 test('removes a placed tile when its blank is tapped', () => {

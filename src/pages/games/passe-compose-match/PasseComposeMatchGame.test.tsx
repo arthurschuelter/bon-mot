@@ -2,11 +2,13 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import PasseComposeMatchGame from './PasseComposeMatchGame';
 import { matchSentences } from '../../../data/passeComposeMatch';
+import { topics } from '../../../data/topics';
 
 const [aller, manger] = matchSentences;
+const topic = topics.find(entry => entry.slug === 'passe-compose')!;
 
 function startGame(sentences = [aller, manger], distractors = 0) {
-  render(<PasseComposeMatchGame sentences={sentences} distractors={distractors} />);
+  render(<PasseComposeMatchGame topic={topic} sentences={sentences} distractors={distractors} />);
   userEvent.click(screen.getByRole('button', { name: /start/i }));
 }
 
@@ -36,6 +38,8 @@ test('placing every verb correctly completes the round on the first try', () => 
   userEvent.click(button(/see how it went/i));
   expect(screen.getByRole('heading', { name: /bien joué/i })).toBeInTheDocument();
   expect(screen.getAllByText('First try')).toHaveLength(2);
+  const results = within(screen.getByRole('region', { name: /bien joué/i }));
+  expect(results.getByRole('link', { name: /back to passé composé/i })).toHaveAttribute('href', '/topics/passe-compose');
 });
 
 test('tapping a verb selects it and tapping it again deselects it', () => {

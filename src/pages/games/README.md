@@ -1,6 +1,6 @@
 # Minigames
 
-The homepage catalog lives in `src/data/games.ts`. Entries follow the exported `Game` interface. Each item has a `slug`, which maps to `/games/:gameSlug` and is rendered by the shared `GamePlaceholder` page until a game is implemented.
+The game catalog lives in `src/data/games.ts`. Entries follow the exported `Game` interface. Set `topicSlug` to a topic from `src/data/topics.ts` to list the game on that topic's hub. The game's own `slug` maps to `/games/:gameSlug`. The shared `GamePlaceholder` page handles that route until a playable component is registered in `src/App.tsx`.
 
 Suggested structure when building a game:
 

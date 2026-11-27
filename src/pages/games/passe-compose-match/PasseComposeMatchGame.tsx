@@ -4,6 +4,8 @@ import '../../../App.css';
 import Sidebar from '../../../components/Sidebar';
 import { matchSentences } from '../../../data/passeComposeMatch';
 import type { MatchSentence } from '../../../data/passeComposeMatch';
+import { topicPath } from '../../../data/topics';
+import type { Topic } from '../../../data/topics';
 import * as S from './PasseComposeMatchGame.styles';
 import type { BlankState } from './PasseComposeMatchGame.styles';
 
@@ -103,12 +105,13 @@ function reducer(state: State, action: Action): State {
 const fullSentence = (s: MatchSentence) => `${s.before} ${s.answer} ${s.after}`;
 
 interface PasseComposeMatchGameProps {
+  topic: Topic;
   sentences?: MatchSentence[];
   roundLength?: number;
   distractors?: number;
 }
 
-export default function PasseComposeMatchGame({ sentences = matchSentences, roundLength = 6, distractors = 2 }: PasseComposeMatchGameProps) {
+export default function PasseComposeMatchGame({ topic, sentences = matchSentences, roundLength = 6, distractors = 2 }: PasseComposeMatchGameProps) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const total = Math.min(roundLength, sentences.length);
   const start = () => dispatch({ type: 'start', ...deal(sentences, total, distractors) });
@@ -119,12 +122,12 @@ export default function PasseComposeMatchGame({ sentences = matchSentences, roun
       <main className="main-content">
         <header className="topbar">
           <div className="breadcrumb"><a href="/">PRACTICE ROOM</a> <span>/</span> <strong>FILL IN YESTERDAY</strong></div>
-          <S.BackLink href="/">← Back to the practice room</S.BackLink>
+          <S.BackLink href={topicPath(topic.slug)}>← Back to {topic.title}</S.BackLink>
         </header>
         <S.Page>
           {state.phase === 'intro' && <Intro total={total} onStart={start} />}
           {state.phase === 'playing' && <Playing state={state} dispatch={dispatch} />}
-          {state.phase === 'done' && <Done state={state} onRestart={start} />}
+          {state.phase === 'done' && <Done state={state} onRestart={start} topic={topic} />}
         </S.Page>
       </main>
     </div>
@@ -332,7 +335,7 @@ function Playing({ state, dispatch }: { state: State; dispatch: (action: Action)
 
 const outcomeLabels: Record<Outcome, string> = { first: 'First try', second: 'With a hint', missed: 'To review' };
 
-function Done({ state, onRestart }: { state: State; onRestart: () => void }) {
+function Done({ state, onRestart, topic }: { state: State; onRestart: () => void; topic: Topic }) {
   const outcomes = state.sentences.map((s) => state.outcomes[s.id]);
   const first = outcomes.filter((o) => o === 'first').length;
   const second = outcomes.filter((o) => o === 'second').length;
@@ -352,7 +355,7 @@ function Done({ state, onRestart }: { state: State; onRestart: () => void }) {
       </S.Review>
       <S.Actions>
         <S.PrimaryButton type="button" onClick={onRestart}>Practice again</S.PrimaryButton>
-        <S.SecondaryLink href="/">Back to the practice room</S.SecondaryLink>
+        <S.SecondaryLink href={topicPath(topic.slug)}>Back to {topic.title}</S.SecondaryLink>
       </S.Actions>
     </section>
   );
