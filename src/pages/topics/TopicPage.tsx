@@ -7,6 +7,7 @@ const weekInMilliseconds = 7 * 24 * 60 * 60 * 1000;
 
 export default function TopicPage({ topic }: { topic: Topic }) {
   const topicGames = games.filter(game => game.topicSlug === topic.slug);
+  const hasGames = topicGames.length > 0;
   const now = Date.now();
 
   return (
@@ -24,7 +25,11 @@ export default function TopicPage({ topic }: { topic: Topic }) {
           <p>{topic.description}</p>
         </section>
         <section className="games-section topic-games" aria-labelledby="topic-games-heading">
-          <div className="section-heading"><h2 id="topic-games-heading">Choose a <em>game.</em></h2></div>
+          {!hasGames ? (
+            <div className="section-heading"><h2 id="topic-games-heading">No games available yet. <em>Check back soon!</em></h2></div>
+          ) : (
+            <div className="section-heading"><h2 id="topic-games-heading">Choose a <em>game.</em></h2></div>
+          )}
           <div className="games-grid">
             {topicGames.map(({ slug, title, description, icon, tone, level, createdAt }) => {
               const age = now - Date.parse(createdAt);
