@@ -38,10 +38,10 @@ test('switches the interface to Portuguese and remembers the choice', () => {
 
   userEvent.click(screen.getByRole('button', { name: 'Português' }));
 
-  expect(screen.getByRole('heading', { name: /faça do francês sua segunda natureza/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /deixe o francês na ponta da língua/i })).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Português' })).toHaveAttribute('aria-pressed', 'true');
-  expect(screen.getByRole('button', { name: /todos os tópicos/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /todos os temas/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Abrir Passé composé' })).toHaveTextContent('2 jogos');
   expect(document.documentElement.lang).toBe('pt');
   expect(document.title).toBe('Bon Mot — Prática de francês, um joguinho de cada vez');
@@ -72,7 +72,7 @@ test('translates catalog copy on a topic page', () => {
   expect(screen.getByRole('navigation', { name: 'Trilha de navegação' })).toHaveTextContent('SALA DE PRÁTICA');
   const catalog = within(screen.getByRole('region', { name: /escolha um jogo/i }));
   expect(catalog.getByRole('link', { name: /abrir o passé composé/i })).toHaveAttribute('href', '/games/passe-compose');
-  expect(catalog.getByRole('link', { name: /abrir complete o passado/i })).toHaveAttribute('href', '/games/passe-compose-match');
+  expect(catalog.getByRole('link', { name: /abrir complete o dia de ontem/i })).toHaveAttribute('href', '/games/passe-compose-match');
 });
 
 test('restores a stored language on the next visit', () => {

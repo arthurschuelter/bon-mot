@@ -1,14 +1,23 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { I18nProvider } from './i18n';
+
+const renderApp = () => render(
+  <I18nProvider>
+    <App />
+  </I18nProvider>
+);
 
 afterEach(() => {
+  window.localStorage.clear();
   window.history.replaceState(null, '', '/');
+  document.documentElement.lang = 'en';
   jest.restoreAllMocks();
 });
 
 test('renders the French practice homepage', () => {
-  render(<App />);
+  renderApp();
 
   expect(screen.getByRole('heading', { name: /make french second nature/i })).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument();
@@ -16,7 +25,7 @@ test('renders the French practice homepage', () => {
 });
 
 test('lists topic hubs and filters them by category', () => {
-  render(<App />);
+  renderApp();
 
   const catalog = within(screen.getByRole('region', { name: /choose a topic/i }));
   const passeCompose = catalog.getByRole('link', { name: /^open passé composé$/i });
@@ -38,7 +47,7 @@ test('lists topic hubs and filters them by category', () => {
 
 test('the Passé composé topic lists both of its games', () => {
   window.history.replaceState(null, '', '/topics/passe-compose');
-  render(<App />);
+  renderApp();
 
   expect(screen.getByRole('heading', { level: 1, name: 'Passé composé' })).toBeInTheDocument();
   const breadcrumb = within(screen.getByRole('navigation', { name: /breadcrumb/i }));
@@ -55,17 +64,20 @@ test.each([
   ['/games/passe-compose-match', 'Fill in yesterday', 'Passé composé', '/topics/passe-compose']
 ])('opens %s directly and links back to its topic', (path, title, topic, topicUrl) => {
   window.history.replaceState(null, '', path);
-  render(<App />);
+  renderApp();
 
   expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: `← Back to ${topic}` })).toHaveAttribute('href', topicUrl);
 });
 
-test('an unknown topic links back to the practice room', () => {
-  window.history.replaceState(null, '', '/topics/unknown');
-  render(<App />);
+test.each([
+  ['/topics/unknown', "We couldn't find that topic."],
+  ['/games/imparfait', "We couldn't find that practice."]
+])('%s shows the not-found screen and links back to the practice room', (path, message) => {
+  window.history.replaceState(null, '', path);
+  renderApp();
 
-  expect(screen.getByText("We couldn't find that topic.")).toBeInTheDocument();
+  expect(screen.getByText(message)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /back to the practice room/i })).toHaveAttribute('href', '/');
 });
 
@@ -74,15 +86,15 @@ test('shows New on the topic page only during the first week after a game was cr
   const createdAt = new Date('2026-11-02T10:35:40-03:00').getTime();
   const now = jest.spyOn(Date, 'now');
   now.mockReturnValue(createdAt - 1);
-  const { rerender } = render(<App />);
+  const { rerender } = renderApp();
   expect(screen.queryByText('New')).not.toBeInTheDocument();
 
   now.mockReturnValue(createdAt + 7 * 24 * 60 * 60 * 1000 - 1);
-  rerender(<App />);
+  rerender(<I18nProvider><App /></I18nProvider>);
   expect(screen.getAllByText('New')).toHaveLength(1);
   expect(screen.getByRole('link', { name: /open the passé composé, new/i })).toBeInTheDocument();
 
   now.mockReturnValue(createdAt + 7 * 24 * 60 * 60 * 1000);
-  rerender(<App />);
+  rerender(<I18nProvider><App /></I18nProvider>);
   expect(screen.queryByText('New')).not.toBeInTheDocument();
 });
