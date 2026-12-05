@@ -3,7 +3,7 @@ import type { Messages } from './types';
 export const pt: Messages = {
   meta: {
     title: 'Bon Mot — Prática de francês, um joguinho de cada vez',
-    description: 'Um pouco de prática de gramática francesa já rende muito. Explore minijogos rápidos sobre os tempos do passado e muito mais.'
+    description: 'Um pouco de prática de gramática francesa já faz muita diferença. Explore minijogos rápidos sobre os tempos do passado e muito mais.'
   },
   language: {
     label: 'Idioma'
@@ -24,8 +24,8 @@ export const pt: Messages = {
     breadcrumbPage: 'SALA DE PRÁTICA',
     dailyNote: 'Todo dia, um novo começo',
     eyebrow: 'VOTRE ATELIER DE FRANÇAIS',
-    titleLead: 'Faça do francês',
-    titleEmphasis: 'sua segunda natureza.',
+    titleLead: 'Deixe o francês',
+    titleEmphasis: 'na ponta da língua.',
     description: 'Escolha um tema de gramática francesa e pratique com um jogo rápido.',
     browseTopics: 'Ver temas',
     heroLabel: 'Ilustração de prática de francês',
@@ -33,7 +33,7 @@ export const pt: Messages = {
     chooseEmphasis: 'tema.',
     categoriesLabel: 'Categorias de temas',
     topicCount: (count) => `${count} ${count === 1 ? 'jogo' : 'jogos'}`,
-    footerMade: 'Feito por amor a',
+    footerMade: 'Feito com amor a',
     footerEmphasis: 'les mots.',
     footerProgress: 'Seu progresso, no seu ritmo'
   },
@@ -66,10 +66,10 @@ export const pt: Messages = {
       },
       imparfait: {
         title: 'Imparfait',
-        description: 'Descreva hábitos do passado e crie o cenário de uma história.'
+        description: 'Descreva hábitos do passado e monte o pano de fundo de uma história.'
       },
       'past-tense-mix': {
-        title: 'Passé composé vs. imparfait',
+        title: 'Passé composé x imparfait',
         description: 'Escolha entre os dois tempos do passado conforme a história se desenrola.'
       },
       'present-tense': {
@@ -101,7 +101,7 @@ export const pt: Messages = {
   common: {
     breadcrumb: 'Trilha de navegação',
     practiceRoom: 'SALA DE PRÁTICA',
-    seeHowItWent: 'Ver como foi',
+    seeHowItWent: 'Ver meu resultado',
     check: 'Verificar',
     checkAgain: 'Verificar de novo',
     practiceAgain: 'Praticar de novo',

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 import { en } from './en';
 import { fr } from './fr';
-import { pt } from './pt';
+import { pt } from './pt-br';
 import { locales } from './types';
 import type { LanguageMeta, Locale, Messages } from './types';
 
