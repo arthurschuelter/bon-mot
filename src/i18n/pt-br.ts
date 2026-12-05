@@ -3,7 +3,7 @@ import type { Messages } from './types';
 export const pt: Messages = {
   meta: {
     title: 'Bon Mot — Prática de francês, um joguinho de cada vez',
-    description: 'Um pouco de prática de gramática francesa faz toda a diferença. Explore minijogos curtos sobre tempos passados e muito mais.'
+    description: 'Um pouco de prática de gramática francesa já rende muito. Explore minijogos rápidos sobre os tempos do passado e muito mais.'
   },
   language: {
     label: 'Idioma'
@@ -16,60 +16,60 @@ export const pt: Messages = {
     grammarLibrary: 'Biblioteca de gramática',
     streakTitle: 'Petit à petit',
     streakText: 'Um pouco a cada dia.',
-    greeting: 'Olá!',
+    greeting: 'Bonjour!',
     learningSpace: 'Seu espaço de aprendizado'
   },
   home: {
     breadcrumbSection: 'SEU ESPAÇO',
     breadcrumbPage: 'SALA DE PRÁTICA',
-    dailyNote: 'Um novo começo, todos os dias',
-    eyebrow: 'SEU ATELIER DE FRANCÊS',
+    dailyNote: 'Todo dia, um novo começo',
+    eyebrow: 'VOTRE ATELIER DE FRANÇAIS',
     titleLead: 'Faça do francês',
     titleEmphasis: 'sua segunda natureza.',
-    description: 'Escolha um tópico de gramática francesa e pratique com um jogo curto.',
-    browseTopics: 'Explorar tópicos',
+    description: 'Escolha um tema de gramática francesa e pratique com um jogo rápido.',
+    browseTopics: 'Ver temas',
     heroLabel: 'Ilustração de prática de francês',
     chooseLead: 'Escolha um',
-    chooseEmphasis: 'tópico.',
-    categoriesLabel: 'Categorias de tópicos',
+    chooseEmphasis: 'tema.',
+    categoriesLabel: 'Categorias de temas',
     topicCount: (count) => `${count} ${count === 1 ? 'jogo' : 'jogos'}`,
-    footerMade: 'Feito por amor às',
-    footerEmphasis: 'palavras.',
+    footerMade: 'Feito por amor a',
+    footerEmphasis: 'les mots.',
     footerProgress: 'Seu progresso, no seu ritmo'
   },
   topic: {
-    noGamesLead: 'Nenhum jogo disponível ainda.',
+    noGamesLead: 'Ainda não há jogos aqui.',
     noGamesEmphasis: 'Volte em breve!',
     chooseLead: 'Escolha um',
     chooseEmphasis: 'jogo.'
   },
   placeholder: {
     panelTitle: 'Seu jogo vai ficar aqui.',
-    panelText: 'Este é um modelo de página em branco para um futuro minijogo.'
+    panelText: 'Esta é uma página em branco, modelo para um futuro minijogo.'
   },
   notFound: {
-    topic: 'Não encontramos esse tópico.',
-    practice: 'Não encontramos essa prática.',
+    topic: 'Não encontramos esse tema.',
+    practice: 'Não encontramos esse exercício.',
     back: 'Voltar para a sala de prática'
   },
   catalog: {
     categories: {
-      all: 'Todos os tópicos',
-      pastTenses: 'Tempos passados',
+      all: 'Todos os temas',
+      pastTenses: 'Tempos do passado',
       verbForms: 'Formas verbais',
       grammar: 'Gramática'
     },
     topics: {
       'passe-compose': {
         title: 'Passé composé',
-        description: 'Fale sobre ações concluídas com avoir, être e particípios passados.'
+        description: 'Fale de ações concluídas com avoir, être e particípios passados.'
       },
       imparfait: {
         title: 'Imparfait',
-        description: 'Descreva hábitos do passado e prepare o cenário de uma história.'
+        description: 'Descreva hábitos do passado e crie o cenário de uma história.'
       },
       'past-tense-mix': {
-        title: 'Passé composé x imparfait',
+        title: 'Passé composé vs. imparfait',
         description: 'Escolha entre os dois tempos do passado conforme a história se desenrola.'
       },
       'present-tense': {
@@ -78,7 +78,7 @@ export const pt: Messages = {
       },
       agreement: {
         title: 'Concordância dos adjetivos',
-        description: 'Combine adjetivos e substantivos em gênero e número.'
+        description: 'Faça os adjetivos concordarem com os substantivos em gênero e número.'
       },
       pronouns: {
         title: 'Pronomes',
@@ -88,12 +88,12 @@ export const pt: Messages = {
     games: {
       'passe-compose': {
         title: 'O passé composé',
-        description: 'Monte frases sobre ontem com avoir, être e um particípio passado.',
+        description: 'Reconstrua o dia de ontem com avoir, être e um particípio passado.',
         level: 'A2 · 5 MIN'
       },
       'passe-compose-match': {
-        title: 'Complete o passado',
-        description: 'Arraste cada verbo no passé composé para a frase certa.',
+        title: 'Complete o dia de ontem',
+        description: 'Arraste cada verbo no passé composé para a frase em que ele se encaixa.',
         level: 'A2 · 4 MIN'
       }
     }
@@ -110,20 +110,20 @@ export const pt: Messages = {
     newBadge: 'Novo',
     openCard: (title, isNew) => `Abrir ${title}${isNew ? ', Novo' : ''}`,
     results: {
-      firstTry: 'Primeira tentativa',
-      withHint: 'Com uma dica',
+      firstTry: 'De primeira',
+      withHint: 'Com dica',
       toReview: 'Para revisar'
     }
   },
   passeCompose: {
-    eyebrow: 'TEMPOS PASSADOS · A2',
+    eyebrow: 'TEMPOS DO PASSADO · A2',
     titleLead: 'O',
     titleEmphasis: 'passé composé',
-    lead: 'Monte frases sobre ontem. Cada frase está sem o verbo: escolha o sujeito com o auxiliar certo, avoir ou être, e depois o particípio passado adequado.',
+    lead: 'Reconstrua o dia de ontem. Cada frase está sem o verbo: escolha o sujeito com o auxiliar certo (avoir ou être) e depois o particípio passado que combina.',
     steps: {
       read: 'Leia a frase em inglês.',
-      fill: 'Toque em duas peças para preencher as lacunas, na ordem.',
-      check: 'Verifique. Um erro rende uma dica e uma segunda tentativa.'
+      fill: 'Toque em duas peças, na ordem, para preencher as lacunas.',
+      check: 'Verifique. Se errar, você ganha uma dica e outra chance.'
     },
     start: (count) => `Começar · ${count} ${count === 1 ? 'frase' : 'frases'}`,
     progress: (index, total) => `Frase ${index} de ${total}`,
@@ -132,48 +132,48 @@ export const pt: Messages = {
     pastParticiple: 'particípio passado',
     blank: (position, label) => `Lacuna ${position}: ${label}`,
     removeTile: (tile) => `Remover ${tile}`,
-    wordTiles: 'Peças de palavras',
-    hintLabel: '✳ Ainda não.',
+    wordTiles: 'Peças com palavras',
+    hintLabel: '✳ Pas tout à fait.',
     hintText: 'Troque uma peça e verifique de novo.',
-    correctLabel: '✓ Muito bem!',
-    revealedLabel: 'Aqui está a frase:',
-    fallbackHint: 'Comece pelo sujeito e seu verbo auxiliar, depois acrescente o particípio passado.',
+    correctLabel: '✓ Très bien!',
+    revealedLabel: 'Esta é a frase certa:',
+    fallbackHint: 'Comece pelo sujeito e o verbo auxiliar, depois acrescente o particípio passado.',
     nextSentence: 'Próxima frase',
     doneEyebrow: 'PRÁTICA CONCLUÍDA',
-    doneTitle: 'Muito bem!',
+    doneTitle: 'Bien joué.',
     doneLead: (total, first, second) =>
-      `Você montou ${total} ${total === 1 ? 'frase' : 'frases'}: ${first} na primeira tentativa${second > 0 ? `, ${second} depois de uma dica` : ''}. Aqui estão todas.`
+      `Você montou ${total} ${total === 1 ? 'frase' : 'frases'}: ${first} de primeira${second > 0 ? ` e ${second} depois de uma dica` : ''}. Aqui estão todas juntas.`
   },
   passeComposeMatch: {
-    eyebrow: 'TEMPOS PASSADOS · A2',
+    eyebrow: 'TEMPOS DO PASSADO · A2',
     titleLead: 'Complete',
-    titleEmphasis: 'o passado',
-    lead: 'Algumas frases estão sem seus verbos, e alguns verbos no passé composé esperam para ser colocados. Alguns deles estão errados de propósito.',
+    titleEmphasis: 'o dia de ontem',
+    lead: 'Algumas frases perderam os verbos, e alguns verbos no passé composé estão esperando um lugar. Dois ou três deles são pegadinhas.',
     steps: {
-      drag: 'Arraste cada verbo para a frase certa. Você também pode tocar em um verbo e depois em uma lacuna.',
-      change: 'Mude de ideia à vontade: arraste um verbo colocado para outra lacuna ou de volta para o banco.',
-      check: 'Verifique quando todas as lacunas estiverem preenchidas. Os erros rendem uma dica e uma segunda tentativa.'
+      drag: 'Arraste cada verbo para a frase em que ele se encaixa. Se preferir, toque em um verbo e depois em uma lacuna.',
+      change: 'Mudou de ideia? Arraste um verbo já colocado para outra lacuna ou de volta para o banco.',
+      check: 'Quando todas as lacunas estiverem preenchidas, verifique. Se errar, você ganha uma dica e outra chance.'
     },
     start: (count) => `Começar · ${count} ${count === 1 ? 'frase' : 'frases'}`,
-    bankLeft: (count) => `Banco de verbos · ${count} restante${count === 1 ? '' : 's'}`,
-    selected: (tile) => `Agora toque em uma lacuna para ${tile}.`,
+    bankLeft: (count) => `Banco de verbos · ${count === 1 ? 'falta' : 'faltam'} ${count}`,
+    selected: (tile) => `Agora toque em uma lacuna para colocar ${tile}.`,
     bankInstruction: 'Arraste um verbo ou toque nele e depois em uma lacuna.',
     bankLabel: 'Banco de verbos',
-    bankEmpty: 'Todos os verbos encontraram um lugar.',
+    bankEmpty: 'Todos os verbos já encontraram seu lugar.',
     blankWithTile: (tile, position) => `${tile}, lacuna ${position}`,
     blank: (position) => `Lacuna ${position}`,
     tryAgain: 'tente de novo',
     dropHere: 'solte aqui',
     hintLabel: 'Dica:',
-    answerShown: 'Resposta mostrada:',
-    inPlace: (count) => `✳ ${count} no lugar.`,
-    needsLook: (count) => `${count} ${count === 1 ? 'precisa' : 'precisam'} de outra olhada; as dicas estão embaixo de cada frase.`,
-    keepGoing: 'Preencha as lacunas restantes e verifique de novo.',
-    allComplete: '✓ Todas as frases completas.',
+    answerShown: 'Resposta certa:',
+    inPlace: (count) => `✳ ${count} no lugar certo.`,
+    needsLook: (count) => `${count} ainda ${count === 1 ? 'precisa' : 'precisam'} de ajuste; veja as dicas embaixo de cada frase.`,
+    keepGoing: 'Preencha as lacunas que faltam e verifique de novo.',
+    allComplete: '✓ Todas as frases estão completas.',
     allCompleteDetail: 'Cada verbo está no lugar certo.',
     doneEyebrow: 'PRÁTICA CONCLUÍDA',
-    doneTitle: 'Muito bem!',
+    doneTitle: 'Bien joué.',
     doneLead: (total, first, second) =>
-      `Você colocou ${total} ${total === 1 ? 'verbo' : 'verbos'}: ${first} na primeira tentativa${second > 0 ? `, ${second} depois de uma dica` : ''}. Aqui estão as frases.`
+      `Você colocou ${total} ${total === 1 ? 'verbo' : 'verbos'}: ${first} de primeira${second > 0 ? ` e ${second} depois de uma dica` : ''}. Aqui estão as frases, todas juntas.`
   }
 };
