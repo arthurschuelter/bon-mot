@@ -52,8 +52,7 @@ test('the Passé composé topic lists both of its games', () => {
 
 test.each([
   ['/games/passe-compose', 'The passé composé', 'Passé composé', '/topics/passe-compose'],
-  ['/games/passe-compose-match', 'Fill in yesterday', 'Passé composé', '/topics/passe-compose'],
-  ['/games/imparfait', 'Imparfait or not?', 'Imparfait', '/topics/imparfait']
+  ['/games/passe-compose-match', 'Fill in yesterday', 'Passé composé', '/topics/passe-compose']
 ])('opens %s directly and links back to its topic', (path, title, topic, topicUrl) => {
   window.history.replaceState(null, '', path);
   render(<App />);

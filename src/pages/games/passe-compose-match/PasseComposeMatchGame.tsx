@@ -1,11 +1,13 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import '../../../App.css';
+import LanguageSwitcher from '../../../components/LanguageSwitcher';
 import Sidebar from '../../../components/Sidebar';
 import { matchSentences } from '../../../data/passeComposeMatch';
 import type { MatchSentence } from '../../../data/passeComposeMatch';
 import { topicPath } from '../../../data/topics';
 import type { Topic } from '../../../data/topics';
+import { useI18n } from '../../../i18n';
 import * as S from './PasseComposeMatchGame.styles';
 import type { BlankState } from './PasseComposeMatchGame.styles';
 
@@ -112,7 +114,10 @@ interface PasseComposeMatchGameProps {
 }
 
 export default function PasseComposeMatchGame({ topic, sentences = matchSentences, roundLength = 6, distractors = 2 }: PasseComposeMatchGameProps) {
+  const { copy } = useI18n();
   const [state, dispatch] = useReducer(reducer, initialState);
+  const topicCopy = copy.catalog.topics[topic.slug];
+  const gameCopy = copy.catalog.games['passe-compose-match'];
   const total = Math.min(roundLength, sentences.length);
   const start = () => dispatch({ type: 'start', ...deal(sentences, total, distractors) });
 
@@ -121,8 +126,11 @@ export default function PasseComposeMatchGame({ topic, sentences = matchSentence
       <Sidebar />
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumb"><a href="/">PRACTICE ROOM</a> <span>/</span> <strong>FILL IN YESTERDAY</strong></div>
-          <S.BackLink href={topicPath(topic.slug)}>← Back to {topic.title}</S.BackLink>
+          <div className="breadcrumb"><a href="/">{copy.common.practiceRoom}</a> <span>/</span> <strong>{gameCopy.title.toLocaleUpperCase()}</strong></div>
+          <div className="topbar-tools">
+            <LanguageSwitcher />
+            <S.BackLink href={topicPath(topic.slug)}>{copy.common.backLink(topicCopy.title)}</S.BackLink>
+          </div>
         </header>
         <S.Page>
           {state.phase === 'intro' && <Intro total={total} onStart={start} />}
@@ -135,17 +143,19 @@ export default function PasseComposeMatchGame({ topic, sentences = matchSentence
 }
 
 function Intro({ total, onStart }: { total: number; onStart: () => void }) {
+  const { copy } = useI18n();
+
   return (
     <section aria-labelledby="pcm-title">
-      <div className="eyebrow"><span className="eyebrow-line" /> PAST TENSES · A2</div>
-      <S.Title id="pcm-title">Fill in <em>yesterday</em></S.Title>
-      <S.Lead>A handful of sentences are missing their verbs, and a handful of verbs in the <em>passé composé</em> are waiting to be placed. A couple of them are wrong on purpose.</S.Lead>
+      <div className="eyebrow"><span className="eyebrow-line" /> {copy.passeComposeMatch.eyebrow}</div>
+      <S.Title id="pcm-title">{copy.passeComposeMatch.titleLead} <em>{copy.passeComposeMatch.titleEmphasis}</em></S.Title>
+      <S.Lead>{copy.passeComposeMatch.lead}</S.Lead>
       <S.Steps>
-        <li><span>01</span>Drag each verb into the sentence where it belongs. You can also tap a verb, then tap a blank.</li>
-        <li><span>02</span>Change your mind freely: drag a placed verb to another blank, or back to the bank.</li>
-        <li><span>03</span>Check when every blank is full. Misses earn a hint and a second try.</li>
+        <li><span>01</span>{copy.passeComposeMatch.steps.drag}</li>
+        <li><span>02</span>{copy.passeComposeMatch.steps.change}</li>
+        <li><span>03</span>{copy.passeComposeMatch.steps.check}</li>
       </S.Steps>
-      <S.Actions><S.PrimaryButton type="button" onClick={onStart}>Start · {total} sentences</S.PrimaryButton></S.Actions>
+      <S.Actions><S.PrimaryButton type="button" onClick={onStart}>{copy.passeComposeMatch.start(total)}</S.PrimaryButton></S.Actions>
     </section>
   );
 }
@@ -237,6 +247,7 @@ function useTileDrag(state: State, dispatch: (action: Action) => void) {
 }
 
 function Playing({ state, dispatch }: { state: State; dispatch: (action: Action) => void }) {
+  const { copy } = useI18n();
   const { ghost, over, onPointerDown, wasDrag } = useTileDrag(state, dispatch);
   const placed = new Set(Object.values(state.placements).filter((t): t is string => t !== null));
   const bank = state.tiles.filter((tile) => !placed.has(tile));
@@ -257,11 +268,11 @@ function Playing({ state, dispatch }: { state: State; dispatch: (action: Action)
       <S.Card>
         <S.BankWrap>
           <S.BankHeader>
-            <S.ProgressLabel id="pcm-heading">Verb bank · {bank.length} left</S.ProgressLabel>
-            <span>{state.selected ? <>Now tap a blank for <em>{state.selected}</em>.</> : 'Drag a verb, or tap it, then a blank.'}</span>
+            <S.ProgressLabel id="pcm-heading">{copy.passeComposeMatch.bankLeft(bank.length)}</S.ProgressLabel>
+            <span>{state.selected ? copy.passeComposeMatch.selected(state.selected) : copy.passeComposeMatch.bankInstruction}</span>
           </S.BankHeader>
-          <S.Bank data-drop="bank" $over={over === 'bank'} aria-label="Verb bank">
-            {bank.length === 0 && <S.BankEmpty>Every verb has found a place.</S.BankEmpty>}
+          <S.Bank data-drop="bank" $over={over === 'bank'} aria-label={copy.passeComposeMatch.bankLabel}>
+            {bank.length === 0 && <S.BankEmpty>{copy.passeComposeMatch.bankEmpty}</S.BankEmpty>}
             {bank.map((tile) => (
               <S.WordTile
                 key={tile}
@@ -284,7 +295,7 @@ function Playing({ state, dispatch }: { state: State; dispatch: (action: Action)
             const tile = state.placements[s.id];
             const locked = isLocked(status);
             const blankState: BlankState = locked ? (status as BlankState) : over === s.id ? 'over' : tile ? 'filled' : status === 'hint' ? 'hint' : 'empty';
-            const label = tile ? `${tile}, blank ${i + 1}` : `Blank ${i + 1}`;
+            const label = tile ? copy.passeComposeMatch.blankWithTile(tile, i + 1) : copy.passeComposeMatch.blank(i + 1);
             return (
               <S.Phrase key={s.id}>
                 <S.PhraseNumber aria-hidden="true">{String(i + 1).padStart(2, '0')}</S.PhraseNumber>
@@ -300,14 +311,14 @@ function Playing({ state, dispatch }: { state: State; dispatch: (action: Action)
                     onPointerDown={(e: ReactPointerEvent<HTMLButtonElement>) => tile && !locked && onPointerDown(e, tile, s.id)}
                     onClick={() => tapBlank(s)}
                   >
-                    {tile ?? <small>{status === 'hint' ? 'try again' : 'drop here'}</small>}
+                    {tile ?? <small>{status === 'hint' ? copy.passeComposeMatch.tryAgain : copy.passeComposeMatch.dropHere}</small>}
                     {status === 'correct' && <S.Mark aria-hidden="true">✓</S.Mark>}
                   </S.Blank>
                   <span>{s.after}</span>
                 </S.PhraseLine>
                 <S.PhraseHelp>
                   {s.prompt}
-                  {(status === 'hint' || status === 'revealed') && <> <strong>{status === 'hint' ? 'Hint:' : 'Answer shown:'}</strong> {s.hint}</>}
+                  {(status === 'hint' || status === 'revealed') && <> <strong>{status === 'hint' ? copy.passeComposeMatch.hintLabel : copy.passeComposeMatch.answerShown}</strong> {s.hint}</>}
                 </S.PhraseHelp>
               </S.Phrase>
             );
@@ -316,15 +327,15 @@ function Playing({ state, dispatch }: { state: State; dispatch: (action: Action)
 
         <div aria-live="polite">
           {state.checked && !allLocked && (
-            <S.Feedback $tone="hint"><strong>✳ {correctCount} in place.</strong> {hintCount > 0 ? `${hintCount} need${hintCount === 1 ? 's' : ''} another look; the hints are under each sentence.` : 'Fill the remaining blanks and check again.'}</S.Feedback>
+            <S.Feedback $tone="hint"><strong>{copy.passeComposeMatch.inPlace(correctCount)}</strong> {hintCount > 0 ? copy.passeComposeMatch.needsLook(hintCount) : copy.passeComposeMatch.keepGoing}</S.Feedback>
           )}
-          {allLocked && <S.Feedback $tone="correct"><strong>✓ All sentences complete.</strong> Every verb is where it belongs.</S.Feedback>}
+          {allLocked && <S.Feedback $tone="correct"><strong>{copy.passeComposeMatch.allComplete}</strong> {copy.passeComposeMatch.allCompleteDetail}</S.Feedback>}
         </div>
 
         <S.Actions>
           {allLocked
-            ? <S.PrimaryButton type="button" onClick={() => dispatch({ type: 'finish' })} autoFocus>See how it went</S.PrimaryButton>
-            : <S.PrimaryButton type="button" onClick={() => dispatch({ type: 'check' })} disabled={!canCheck}>{state.checked ? 'Check again' : 'Check'}</S.PrimaryButton>}
+            ? <S.PrimaryButton type="button" onClick={() => dispatch({ type: 'finish' })} autoFocus>{copy.common.seeHowItWent}</S.PrimaryButton>
+            : <S.PrimaryButton type="button" onClick={() => dispatch({ type: 'check' })} disabled={!canCheck}>{state.checked ? copy.common.checkAgain : copy.common.check}</S.PrimaryButton>}
         </S.Actions>
       </S.Card>
 
@@ -333,18 +344,23 @@ function Playing({ state, dispatch }: { state: State; dispatch: (action: Action)
   );
 }
 
-const outcomeLabels: Record<Outcome, string> = { first: 'First try', second: 'With a hint', missed: 'To review' };
-
 function Done({ state, onRestart, topic }: { state: State; onRestart: () => void; topic: Topic }) {
+  const { copy } = useI18n();
+  const topicCopy = copy.catalog.topics[topic.slug];
   const outcomes = state.sentences.map((s) => state.outcomes[s.id]);
   const first = outcomes.filter((o) => o === 'first').length;
   const second = outcomes.filter((o) => o === 'second').length;
+  const outcomeLabels: Record<Outcome, string> = {
+    first: copy.common.results.firstTry,
+    second: copy.common.results.withHint,
+    missed: copy.common.results.toReview
+  };
 
   return (
     <section aria-labelledby="pcm-done">
-      <div className="eyebrow"><span className="eyebrow-line" /> PRACTICE COMPLETE</div>
-      <S.Title id="pcm-done"><em>Bien joué.</em></S.Title>
-      <S.Lead>You placed {state.sentences.length} verbs: {first} on the first try{second > 0 && `, ${second} after a hint`}. Here are the sentences, all together.</S.Lead>
+      <div className="eyebrow"><span className="eyebrow-line" /> {copy.passeComposeMatch.doneEyebrow}</div>
+      <S.Title id="pcm-done"><em>{copy.passeComposeMatch.doneTitle}</em></S.Title>
+      <S.Lead>{copy.passeComposeMatch.doneLead(state.sentences.length, first, second)}</S.Lead>
       <S.Review>
         {state.sentences.map((s) => (
           <li key={s.id}>
@@ -354,8 +370,8 @@ function Done({ state, onRestart, topic }: { state: State; onRestart: () => void
         ))}
       </S.Review>
       <S.Actions>
-        <S.PrimaryButton type="button" onClick={onRestart}>Practice again</S.PrimaryButton>
-        <S.SecondaryLink href={topicPath(topic.slug)}>Back to {topic.title}</S.SecondaryLink>
+        <S.PrimaryButton type="button" onClick={onRestart}>{copy.common.practiceAgain}</S.PrimaryButton>
+        <S.SecondaryLink href={topicPath(topic.slug)}>{copy.common.backToTopic(topicCopy.title)}</S.SecondaryLink>
       </S.Actions>
     </section>
   );

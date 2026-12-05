@@ -1,0 +1,179 @@
+import type { Messages } from './types';
+
+export const en: Messages = {
+  meta: {
+    title: 'Bon Mot — French practice, one little game at a time',
+    description: 'A little French grammar practice goes a long way. Explore bite-sized minigames for past tenses and more.'
+  },
+  language: {
+    label: 'Language'
+  },
+  sidebar: {
+    homeLabel: 'Bon Mot home',
+    sectionLabel: 'YOUR SPACE',
+    mainNavigation: 'Main navigation',
+    practiceRoom: 'Practice room',
+    grammarLibrary: 'Grammar library',
+    streakTitle: 'Petit à petit',
+    streakText: 'A little every day.',
+    greeting: 'Bonjour!',
+    learningSpace: 'Your learning space'
+  },
+  home: {
+    breadcrumbSection: 'YOUR SPACE',
+    breadcrumbPage: 'PRACTICE ROOM',
+    dailyNote: 'A fresh start, every day',
+    eyebrow: 'VOTRE ATELIER DE FRANÇAIS',
+    titleLead: 'Make French',
+    titleEmphasis: 'second nature.',
+    description: 'Pick a French grammar topic and practice it with a short game.',
+    browseTopics: 'Browse topics',
+    heroLabel: 'French practice illustration',
+    chooseLead: 'Choose a',
+    chooseEmphasis: 'topic.',
+    categoriesLabel: 'Topic categories',
+    topicCount: (count) => `${count} ${count === 1 ? 'game' : 'games'}`,
+    footerMade: 'Made for the love of',
+    footerEmphasis: 'les mots.',
+    footerProgress: 'Your progress, at your pace'
+  },
+  topic: {
+    noGamesLead: 'No games available yet.',
+    noGamesEmphasis: 'Check back soon!',
+    chooseLead: 'Choose a',
+    chooseEmphasis: 'game.'
+  },
+  placeholder: {
+    panelTitle: 'Your game goes here.',
+    panelText: 'This is a blank page template for a future minigame.'
+  },
+  notFound: {
+    topic: "We couldn't find that topic.",
+    practice: "We couldn't find that practice.",
+    back: 'Back to the practice room'
+  },
+  catalog: {
+    categories: {
+      all: 'All topics',
+      pastTenses: 'Past tenses',
+      verbForms: 'Verb forms',
+      grammar: 'Grammar'
+    },
+    topics: {
+      'passe-compose': {
+        title: 'Passé composé',
+        description: 'Talk about completed actions with avoir, être, and past participles.'
+      },
+      imparfait: {
+        title: 'Imparfait',
+        description: 'Describe past habits and set the scene for a story.'
+      },
+      'past-tense-mix': {
+        title: 'Passé composé vs. imparfait',
+        description: 'Choose between the two past tenses as a story unfolds.'
+      },
+      'present-tense': {
+        title: 'Present tense',
+        description: 'Practice conjugating everyday French verbs in the present.'
+      },
+      agreement: {
+        title: 'Adjective agreement',
+        description: 'Match adjectives to their nouns in gender and number.'
+      },
+      pronouns: {
+        title: 'Pronouns',
+        description: 'Use pronouns to replace nouns and avoid repetition.'
+      }
+    },
+    games: {
+      'passe-compose': {
+        title: 'The passé composé',
+        description: 'Piece together yesterday with avoir, être, and a past participle.',
+        level: 'A2 · 5 MIN'
+      },
+      'passe-compose-match': {
+        title: 'Fill in yesterday',
+        description: 'Drag each passé composé verb into the sentence where it belongs.',
+        level: 'A2 · 4 MIN'
+      }
+    }
+  },
+  common: {
+    breadcrumb: 'Breadcrumb',
+    practiceRoom: 'PRACTICE ROOM',
+    seeHowItWent: 'See how it went',
+    check: 'Check',
+    checkAgain: 'Check again',
+    practiceAgain: 'Practice again',
+    backToTopic: (topic) => `Back to ${topic}`,
+    backLink: (topic) => `← Back to ${topic}`,
+    newBadge: 'New',
+    openCard: (title, isNew) => `Open ${title}${isNew ? ', New' : ''}`,
+    results: {
+      firstTry: 'First try',
+      withHint: 'With a hint',
+      toReview: 'To review'
+    }
+  },
+  passeCompose: {
+    eyebrow: 'PAST TENSES · A2',
+    titleLead: 'The',
+    titleEmphasis: 'passé composé',
+    lead: 'Piece together yesterday. Each sentence is missing its verb: choose the subject with the right helper, avoir or être, then the past participle that fits.',
+    steps: {
+      read: 'Read the English sentence.',
+      fill: 'Tap two tiles to fill the blanks, in order.',
+      check: 'Check it. A wrong answer earns a hint and a second try.'
+    },
+    start: (count) => `Start · ${count} ${count === 1 ? 'sentence' : 'sentences'}`,
+    progress: (index, total) => `Sentence ${index} of ${total}`,
+    promptLabel: 'In French, please',
+    subjectHelper: 'subject + helper',
+    pastParticiple: 'past participle',
+    blank: (position, label) => `Blank ${position}: ${label}`,
+    removeTile: (tile) => `Remove ${tile}`,
+    wordTiles: 'Word tiles',
+    hintLabel: '✳ Pas tout à fait.',
+    hintText: 'Change a tile and check again.',
+    correctLabel: '✓ Très bien!',
+    revealedLabel: "Here's the sentence:",
+    fallbackHint: 'Start with the subject and its helper verb, then add the past participle.',
+    nextSentence: 'Next sentence',
+    doneEyebrow: 'PRACTICE COMPLETE',
+    doneTitle: 'Bien joué.',
+    doneLead: (total, first, second) =>
+      `You built ${total} ${total === 1 ? 'sentence' : 'sentences'}: ${first} on the first try${second > 0 ? `, ${second} after a hint` : ''}. Here they are, all together.`
+  },
+  passeComposeMatch: {
+    eyebrow: 'PAST TENSES · A2',
+    titleLead: 'Fill in',
+    titleEmphasis: 'yesterday',
+    lead: 'A handful of sentences are missing their verbs, and a handful of verbs in the passé composé are waiting to be placed. A couple of them are wrong on purpose.',
+    steps: {
+      drag: 'Drag each verb into the sentence where it belongs. You can also tap a verb, then tap a blank.',
+      change: 'Change your mind freely: drag a placed verb to another blank, or back to the bank.',
+      check: 'Check when every blank is full. Misses earn a hint and a second try.'
+    },
+    start: (count) => `Start · ${count} ${count === 1 ? 'sentence' : 'sentences'}`,
+    bankLeft: (count) => `Verb bank · ${count} left`,
+    selected: (tile) => `Now tap a blank for ${tile}.`,
+    bankInstruction: 'Drag a verb, or tap it, then a blank.',
+    bankLabel: 'Verb bank',
+    bankEmpty: 'Every verb has found a place.',
+    blankWithTile: (tile, position) => `${tile}, blank ${position}`,
+    blank: (position) => `Blank ${position}`,
+    tryAgain: 'try again',
+    dropHere: 'drop here',
+    hintLabel: 'Hint:',
+    answerShown: 'Answer shown:',
+    inPlace: (count) => `✳ ${count} in place.`,
+    needsLook: (count) => `${count} ${count === 1 ? 'needs' : 'need'} another look; the hints are under each sentence.`,
+    keepGoing: 'Fill the remaining blanks and check again.',
+    allComplete: '✓ All sentences complete.',
+    allCompleteDetail: 'Every verb is where it belongs.',
+    doneEyebrow: 'PRACTICE COMPLETE',
+    doneTitle: 'Bien joué.',
+    doneLead: (total, first, second) =>
+      `You placed ${total} ${total === 1 ? 'verb' : 'verbs'}: ${first} on the first try${second > 0 ? `, ${second} after a hint` : ''}. Here are the sentences, all together.`
+  }
+};

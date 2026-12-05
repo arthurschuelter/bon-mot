@@ -1,7 +1,9 @@
 import type { ComponentType } from 'react';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import { games } from './data/games';
 import { topics } from './data/topics';
 import type { Topic } from './data/topics';
+import { useI18n } from './i18n';
 import HomePage from './pages/home/HomePage';
 import TopicPage from './pages/topics/TopicPage';
 import GamePlaceholder from './pages/games/GamePlaceholder';
@@ -23,6 +25,7 @@ function decodeSlug(slug: string) {
 }
 
 function App() {
+  const { copy } = useI18n();
   const match = window.location.pathname.match(/^\/(topics|games)\/([^/]+)\/?$/);
   if (!match) return <HomePage />;
 
@@ -34,8 +37,9 @@ function App() {
   if (!topic) {
     return (
       <main className="placeholder-page">
-        <p>We couldn't find that {section === 'topics' ? 'topic' : 'practice'}.</p>
-        <a href="/">Back to the practice room</a>
+        <div className="placeholder-topbar"><LanguageSwitcher /></div>
+        <p>{section === 'topics' ? copy.notFound.topic : copy.notFound.practice}</p>
+        <a href="/">{copy.notFound.back}</a>
       </main>
     );
   }

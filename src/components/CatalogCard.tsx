@@ -1,4 +1,5 @@
 import type { GameIcon, GameTone } from '../data/games';
+import { useI18n } from '../i18n';
 import Icon from './Icon';
 
 interface CatalogCardProps {
@@ -13,11 +14,13 @@ interface CatalogCardProps {
 }
 
 export default function CatalogCard({ href, title, description, icon, tone, detail, category, isNew }: CatalogCardProps) {
+  const { copy } = useI18n();
+
   return (
-    <a className={`game-card ${tone}`} href={href} aria-label={`Open ${title}${isNew ? ', New' : ''}`}>
+    <a className={`game-card ${tone}`} href={href} aria-label={copy.common.openCard(title, Boolean(isNew))}>
       <div className="card-topline">
         <span className="game-icon"><Icon name={icon} size={22} /></span>
-        {isNew && <span className="new-badge">New</span>}
+        {isNew && <span className="new-badge">{copy.common.newBadge}</span>}
       </div>
       <div className="game-copy">
         {category && <span className="game-category">{category}</span>}
