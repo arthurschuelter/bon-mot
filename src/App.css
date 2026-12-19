@@ -109,3 +109,130 @@
     font-size: 8px;
   }
 }
+
+.sidebar {
+  transition: width .2s ease, padding .2s ease;
+}
+
+.main-content {
+  transition: margin-left .2s ease;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8a9082;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.sidebar-toggle:hover {
+  background: #e6e7dc;
+  color: #394b37;
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.sidebar.is-collapsed {
+  width: 76px;
+  padding: 30px 12px 20px;
+}
+
+.sidebar.is-collapsed .sidebar-head {
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar.is-collapsed .brand-word,
+.sidebar.is-collapsed .sidebar-label,
+.sidebar.is-collapsed .nav-text,
+.sidebar.is-collapsed .streak-text,
+.sidebar.is-collapsed .profile-info,
+.sidebar.is-collapsed .profile-more {
+  display: none;
+}
+
+.sidebar.is-collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar.is-collapsed .nav-indicator {
+  display: none;
+}
+
+.sidebar.is-collapsed .streak-card {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sidebar.is-collapsed .profile {
+  justify-content: center;
+  padding: 15px 0 0;
+}
+
+.sidebar-collapsed .main-content {
+  margin-left: 76px;
+}
+
+@media (max-width: 1050px) {
+  .sidebar.is-collapsed {
+    width: 76px;
+  }
+
+  .sidebar-collapsed .main-content {
+    margin-left: 76px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .sidebar-head {
+    width: 100%;
+  }
+
+  .sidebar.is-collapsed {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 14px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #e9e8df;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .sidebar.is-collapsed .sidebar-head {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .sidebar.is-collapsed .brand-word {
+    display: inline;
+  }
+
+  .sidebar-collapsed .main-content {
+    margin: 0;
+    padding: 0 20px;
+  }
+}

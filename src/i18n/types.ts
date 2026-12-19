@@ -127,6 +127,8 @@ export interface Messages {
     streakText: string;
     greeting: string;
     learningSpace: string;
+    collapseLabel: string;
+    expandLabel: string;
   };
   home: {
     breadcrumbSection: string;

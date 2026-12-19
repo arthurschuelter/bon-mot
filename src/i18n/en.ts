@@ -17,7 +17,9 @@ export const en: Messages = {
     streakTitle: 'Petit à petit',
     streakText: 'A little every day.',
     greeting: 'Bonjour!',
-    learningSpace: 'Your learning space'
+    learningSpace: 'Your learning space',
+    collapseLabel: 'Collapse sidebar',
+    expandLabel: 'Expand sidebar'
   },
   home: {
     breadcrumbSection: 'YOUR SPACE',

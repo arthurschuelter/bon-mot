@@ -13,6 +13,7 @@ afterEach(() => {
   window.localStorage.clear();
   window.history.replaceState(null, '', '/');
   document.documentElement.lang = 'en';
+  document.documentElement.classList.remove('sidebar-collapsed');
   jest.restoreAllMocks();
 });
 
@@ -22,6 +23,28 @@ test('renders the French practice homepage', () => {
   expect(screen.getByRole('heading', { name: /make french second nature/i })).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: /choose a topic/i })).toBeInTheDocument();
+});
+
+test('collapses and expands the sidebar and remembers the choice', () => {
+  const { unmount } = renderApp();
+
+  const toggle = screen.getByRole('button', { name: 'Collapse sidebar' });
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  expect(document.documentElement).not.toHaveClass('sidebar-collapsed');
+
+  userEvent.click(toggle);
+  expect(screen.getByRole('button', { name: 'Expand sidebar' })).toHaveAttribute('aria-expanded', 'false');
+  expect(document.documentElement).toHaveClass('sidebar-collapsed');
+  expect(window.localStorage.getItem('bon-mot.sidebar-collapsed')).toBe('true');
+
+  unmount();
+  renderApp();
+  expect(screen.getByRole('button', { name: 'Expand sidebar' })).toHaveAttribute('aria-expanded', 'false');
+  expect(document.documentElement).toHaveClass('sidebar-collapsed');
+
+  userEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }));
+  expect(screen.getByRole('button', { name: 'Collapse sidebar' })).toHaveAttribute('aria-expanded', 'true');
+  expect(window.localStorage.getItem('bon-mot.sidebar-collapsed')).toBe('false');
 });
 
 test('lists topic hubs and filters them by category', () => {
