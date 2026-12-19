@@ -13,7 +13,7 @@ export const pt: Messages = {
     sectionLabel: 'SEU ESPAÇO',
     mainNavigation: 'Navegação principal',
     practiceRoom: 'Sala de prática',
-    grammarLibrary: 'Biblioteca de gramática',
+    grammarLibrary: 'Gramática',
     streakTitle: 'Petit à petit',
     streakText: 'Um pouco a cada dia.',
     greeting: 'Bonjour!',
@@ -28,12 +28,12 @@ export const pt: Messages = {
     eyebrow: 'VOTRE ATELIER DE FRANÇAIS',
     titleLead: 'Deixe o francês',
     titleEmphasis: 'na ponta da língua.',
-    description: 'Escolha um tema de gramática francesa e pratique com um jogo rápido.',
-    browseTopics: 'Ver temas',
+    description: 'Escolha um tópico de gramática e pratique com um jogo rápido.',
+    browseTopics: 'Ver tópicos',
     heroLabel: 'Ilustração de prática de francês',
     chooseLead: 'Escolha um',
-    chooseEmphasis: 'tema.',
-    categoriesLabel: 'Categorias de temas',
+    chooseEmphasis: 'tópico.',
+    categoriesLabel: 'Categorias de tópicos',
     topicCount: (count) => `${count} ${count === 1 ? 'jogo' : 'jogos'}`,
     footerMade: 'Feito com amor a',
     footerEmphasis: 'les mots.',
@@ -50,13 +50,13 @@ export const pt: Messages = {
     panelText: 'Esta é uma página em branco, modelo para um futuro minijogo.'
   },
   notFound: {
-    topic: 'Não encontramos esse tema.',
+    topic: 'Não encontramos esse tópico.',
     practice: 'Não encontramos esse exercício.',
     back: 'Voltar para a sala de prática'
   },
   catalog: {
     categories: {
-      all: 'Todos os temas',
+      all: 'Todos os tópicos',
       pastTenses: 'Tempos do passado',
       verbForms: 'Formas verbais',
       grammar: 'Gramática'
