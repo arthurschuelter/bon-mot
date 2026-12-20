@@ -32,7 +32,19 @@ export default function HomePage() {
           </div>
         </header>
         <section className="welcome-section">
-          <div className="welcome-text"><div className="eyebrow"><span className="eyebrow-line" /> {copy.home.eyebrow}</div><h1>{copy.home.titleLead}<br/><em>{copy.home.titleEmphasis}</em></h1><p>{copy.home.description}</p><a className="text-link" href="#topics">{copy.home.browseTopics} <Icon name="arrow" size={16}/></a></div>
+          <div className="welcome-text">
+            <div className="eyebrow">
+              <span className="eyebrow-line" /> 
+              {copy.home.eyebrow}
+            </div>
+            <h1>
+              {copy.home.titleLead}
+              <br/>
+              <em>{copy.home.titleEmphasis}</em>
+            </h1>
+            {/* <p>{copy.home.description}</p> */}
+            {/* <a className="text-link" href="#topics">{copy.home.browseTopics} <Icon name="arrow" size={16}/></a> */}
+          </div>
           <div className="hero-art" aria-label={copy.home.heroLabel}><div className="art-sun"/><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-paper paper-back"/><div className="art-paper paper-front"><div className="paper-line short"/><div className="paper-word">le temps</div><div className="paper-line"/><div className="paper-line mid"/><div className="paper-stamp">FR</div></div><span className="art-spark spark-a">✳</span><span className="art-spark spark-b">✦</span><span className="art-caption">un peu chaque jour</span></div>
         </section>
         <section className="games-section" id="topics" aria-labelledby="topics-heading">

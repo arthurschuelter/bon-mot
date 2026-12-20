@@ -28,7 +28,7 @@ npm start
 .github/workflows/       CI workflow that typechecks and runs tests
 public/                  HTML template and static assets
 src/
-  components/            Shared UI components (sidebar, cards, icons, language switcher)
+  components/            Shared UI components
   data/                  Topic and game catalogs plus exercise content
   i18n/                  Language registry, typed message catalogs, and provider
   pages/home/            Practice room
