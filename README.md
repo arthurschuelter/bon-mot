@@ -28,17 +28,24 @@ npm start
 .github/workflows/       CI workflow that typechecks and runs tests
 public/                  HTML template and static assets
 src/
-  components/            Shared UI components
+  components/            Shared UI components and their `.styles.ts` files
   data/                  Topic and game catalogs plus exercise content
   i18n/                  Language registry, typed message catalogs, and provider
   pages/home/            Practice room
   pages/topics/          Topic hubs
   pages/games/           Playable games and the shared placeholder
+  styles/GlobalStyle.ts  Global tokens, base rules, and reduced-motion styles
   App.tsx                Route resolution and app entry component
-  App.css, index.css     Page and global styles
+  index.css              Font import and base page reset
 DESIGN_STYLE.md          Visual and interaction guidance
 PROJECT.md               Product and development documentation
 ```
+
+## Styling
+
+The interface is styled with [`styled-components`](https://styled-components.com/). Global tokens and base element rules live in `src/styles/GlobalStyle.ts`, which is mounted once in `src/index.tsx`; `src/index.css` only handles the font import and base page reset.
+
+Keep component styles next to the component in a matching `.styles.ts` file (for example `Sidebar.tsx` → `Sidebar.styles.ts`) and import them as a namespace (`import * as S from './Sidebar.styles'`). Shared layout pieces live in `src/components/Layout.styles.ts`. Use transient props (prefixed with `$`) for style variants so they are not forwarded to the DOM, and put media queries inside the styled component they affect. CSS custom properties such as `var(--green)` and `var(--serif)` remain available everywhere. See [PROJECT.md](PROJECT.md#styling-with-styled-components) for more detail.
 
 ## Testing and CI
 

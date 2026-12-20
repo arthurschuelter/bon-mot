@@ -16,7 +16,7 @@ Bon Mot is a small French-learning web app built around short, approachable gram
 
 - React 19, bootstrapped with Create React App (`react-scripts`).
 - TypeScript with strict type checking for application code and tests.
-- `styled-components` for selected reusable components; global and page styles also use CSS.
+- `styled-components` for all interface styling; `src/index.css` only holds the font import and base page reset.
 - React Testing Library and Jest through the Create React App scripts.
 
 ## Getting started
@@ -41,19 +41,32 @@ Run the test suite with `npm test`. Check TypeScript types with `npm run typeche
 ```text
 public/                  HTML template and static assets
 src/
-  components/            Shared interface components (such as the sidebar and language switcher)
+  components/            Shared interface components and their `.styles.ts` files
   data/                  Structural topic catalog, game catalog, and question sets
   i18n/                  Interface language registry, typed message catalogs, and provider
   pages/home/            Practice-room page and its styled components
   pages/topics/          Topic hub and its game list
   pages/games/           Shared placeholder and future game experiences
+  styles/GlobalStyle.ts  Global tokens, base rules, and reduced-motion styles
   App.tsx                Application entry component
-  App.css, index.css     Page and global styles
+  index.css              Font import and base page reset
 DESIGN_STYLE.md          Visual and interaction guidance
 PROJECT.md               Product and development documentation
 ```
 
 Define topics in `src/data/topics.ts`. Add games in `src/data/games.ts` and set each game's `topicSlug` to the topic where it should appear. A game's `slug` still determines its `/games/:gameSlug` URL. Use `.tsx` for React components and `.ts` for other modules. Keep new screens aligned with the design guidance in `DESIGN_STYLE.md`.
+
+## Styling with styled-components
+
+All interface styles use `styled-components`. There is no page-level `App.css`.
+
+- **Global styles:** `src/styles/GlobalStyle.ts` exports a `createGlobalStyle` component containing the `:root` design tokens, base `body`/`a`/`button` rules, and the `prefers-reduced-motion` override. It is rendered once in `src/index.tsx` alongside `<App />`. `src/index.css` is limited to the Google Fonts import and the base page reset (margin, smoothing, selection color).
+- **Component styles:** Keep styles in a sibling `.styles.ts` file named after the component (`Sidebar.tsx` → `Sidebar.styles.ts`, `PasseComposeGame.tsx` → `PasseComposeGame.styles.ts`) and import them with a namespace alias: `import * as S from './Sidebar.styles'`. Shared layout pieces are exported from `src/components/Layout.styles.ts`, and shared catalog pieces from `src/components/Catalog.styles.ts`.
+- **Variants:** Use transient props (a leading `$`, such as `$selected`, `$collapsed`, `$tone`) with `styled` generics or explicit prop types. Transient props are not passed through to the DOM. For simple boolean variants, `css` interpolation works well; for palettes, map values through a typed `Record`.
+- **Responsive rules:** Put `@media` queries inside the styled component they belong to, next to the base declarations. This keeps each component's breakpoint behavior together. The project uses `1050px` for tablet and `700px` for mobile.
+- **Design tokens:** Use CSS custom properties (`var(--paper)`, `var(--line)`, `var(--green)`, `var(--serif)`, `var(--sans)`, `var(--mono)`) for colors and fonts that are shared globally. Component-specific tints can use literal hex values as they do in the existing styles.
+- **Global hooks:** A small number of cross-component selectors remain, such as `html.sidebar-collapsed &` on the main content, matching the class toggled by `Sidebar`. Prefer props and composition where possible, and document any new global selector.
+- **Testing styles:** Automated tests focus on behavior and accessibility (roles, labels, state attributes, and rendered content). Do not assert exact CSS declarations in unit tests; they are brittle and duplicate the stylesheet. If visual regression coverage becomes useful, add a browser-based screenshot check rather than Jest style assertions.
 
 ## Interface languages
 

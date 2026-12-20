@@ -64,4 +64,8 @@ Use accent colors sparingly. Supporting icon tints may use pale peach, lilac, mi
 
 ## Keep the style coherent
 
+## Implementation
+
+Styles are implemented with `styled-components`. Keep component styles in a sibling `.styles.ts` file and import them as a namespace; global tokens and base rules live in `src/styles/GlobalStyle.ts`. Put responsive overrides inside the relevant styled component, and use transient `$` props for style variants. See the styling section in [PROJECT.md](PROJECT.md#styling-with-styled-components) for the full conventions.
+
 When adding a new feature, reuse the existing tokens, type roles, border treatment, spacing rhythm, and interaction patterns before introducing a new visual treatment. New colors or component styles should have a clear purpose and fit the same warm, restrained editorial character.
