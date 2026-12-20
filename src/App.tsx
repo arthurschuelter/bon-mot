@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import * as P from './pages/games/GamePlaceholder.styles';
 import { games } from './data/games';
 import { topics } from './data/topics';
 import type { Topic } from './data/topics';
@@ -36,11 +37,11 @@ function App() {
 
   if (!topic) {
     return (
-      <main className="placeholder-page">
-        <div className="placeholder-topbar"><LanguageSwitcher /></div>
+      <P.PlaceholderPage>
+        <P.PlaceholderTopbar><LanguageSwitcher /></P.PlaceholderTopbar>
         <p>{section === 'topics' ? copy.notFound.topic : copy.notFound.practice}</p>
         <a href="/">{copy.notFound.back}</a>
-      </main>
+      </P.PlaceholderPage>
     );
   }
 

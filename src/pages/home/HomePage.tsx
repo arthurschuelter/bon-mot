@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import '../../App.css';
+import * as C from '../../components/Catalog.styles';
 import CatalogCard from '../../components/CatalogCard';
 import Icon from '../../components/Icon';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
+import * as L from '../../components/Layout.styles';
 import Sidebar from '../../components/Sidebar';
 import { games } from '../../data/games';
 import { topicPath, topics } from '../../data/topics';
@@ -20,38 +21,53 @@ export default function HomePage() {
   const visibleTopics = topics.filter(topic => selectedCategory === 'all' || topic.category === selectedCategory);
 
   return (
-    <div className="app-shell">
+    <L.AppShell>
       <Sidebar />
-      <main className="main-content">
-        <header className="topbar">
-          <div className="breadcrumb">{copy.home.breadcrumbSection} <span>/</span> <strong>{copy.home.breadcrumbPage}</strong></div>
-          <div className="topbar-tools">
-            <span className="today-label">{copy.home.dailyNote}</span>
+      <L.MainContent>
+        <L.Topbar>
+          <L.Breadcrumb>{copy.home.breadcrumbSection} <span>/</span> <strong>{copy.home.breadcrumbPage}</strong></L.Breadcrumb>
+          <L.TopbarTools>
+            <L.TodayLabel>{copy.home.dailyNote}</L.TodayLabel>
             <LanguageSwitcher />
-            <span className="sun-mark">☼</span>
-          </div>
-        </header>
-        <section className="welcome-section">
-          <div className="welcome-text">
-            <div className="eyebrow">
-              <span className="eyebrow-line" /> 
+            <L.SunMark>☼</L.SunMark>
+          </L.TopbarTools>
+        </L.Topbar>
+        <S.WelcomeSection>
+          <S.WelcomeText>
+            <L.Eyebrow>
+              <L.EyebrowLine />
               {copy.home.eyebrow}
-            </div>
+            </L.Eyebrow>
             <h1>
               {copy.home.titleLead}
               <br/>
               <em>{copy.home.titleEmphasis}</em>
             </h1>
             {/* <p>{copy.home.description}</p> */}
-            {/* <a className="text-link" href="#topics">{copy.home.browseTopics} <Icon name="arrow" size={16}/></a> */}
-          </div>
-          <div className="hero-art" aria-label={copy.home.heroLabel}><div className="art-sun"/><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-paper paper-back"/><div className="art-paper paper-front"><div className="paper-line short"/><div className="paper-word">le temps</div><div className="paper-line"/><div className="paper-line mid"/><div className="paper-stamp">FR</div></div><span className="art-spark spark-a">✳</span><span className="art-spark spark-b">✦</span><span className="art-caption">un peu chaque jour</span></div>
-        </section>
-        <section className="games-section" id="topics" aria-labelledby="topics-heading">
-          <div className="section-heading"><h2 id="topics-heading">{copy.home.chooseLead} <em>{copy.home.chooseEmphasis}</em></h2></div>
-          <div className="filter-row" role="group" aria-label={copy.home.categoriesLabel}>
+            {/* <S.TextLink href="#topics">{copy.home.browseTopics} <Icon name="arrow" size={16}/></S.TextLink> */}
+          </S.WelcomeText>
+          <S.HeroArt aria-label={copy.home.heroLabel}>
+            <S.ArtSun />
+            <S.ArtOrbit />
+            <S.OrbitTwo />
+            <S.PaperBack />
+            <S.PaperFront>
+              <S.PaperLineShort />
+              <S.PaperWord>le temps</S.PaperWord>
+              <S.PaperLine />
+              <S.PaperLineMid />
+              <S.PaperStamp>FR</S.PaperStamp>
+            </S.PaperFront>
+            <S.SparkA>✳</S.SparkA>
+            <S.SparkB>✦</S.SparkB>
+            <S.ArtCaption>un peu chaque jour</S.ArtCaption>
+          </S.HeroArt>
+        </S.WelcomeSection>
+        <C.GamesSection id="topics" aria-labelledby="topics-heading">
+          <C.SectionHeading><h2 id="topics-heading">{copy.home.chooseLead} <em>{copy.home.chooseEmphasis}</em></h2></C.SectionHeading>
+          <C.FilterRow role="group" aria-label={copy.home.categoriesLabel}>
             {categories.map(category => (
-              <S.FilterChip
+              <C.FilterChip
                 key={category}
                 type="button"
                 $selected={selectedCategory === category}
@@ -59,20 +75,20 @@ export default function HomePage() {
                 onClick={() => setSelectedCategory(category)}
               >
                 {copy.catalog.categories[category]}
-                {category === 'all' && <span className="chip-count">{topics.length}</span>}
-              </S.FilterChip>
+                {category === 'all' && <C.ChipCount>{topics.length}</C.ChipCount>}
+              </C.FilterChip>
             ))}
-          </div>
-          <div className="games-grid">
+          </C.FilterRow>
+          <C.GamesGrid>
             {visibleTopics.map(({ slug, icon, tone }) => {
               const topicCopy = copy.catalog.topics[slug];
               const count = games.filter(game => game.topicSlug === slug).length;
               return <CatalogCard key={slug} href={topicPath(slug)} title={topicCopy.title} description={topicCopy.description} icon={icon} tone={tone} detail={copy.home.topicCount(count)} />;
             })}
-          </div>
-        </section>
-        <footer className="page-footer"><span>{copy.home.footerMade} <em>{copy.home.footerEmphasis}</em></span><span><Icon name="check" size={15}/> {copy.home.footerProgress}</span></footer>
-      </main>
-    </div>
+          </C.GamesGrid>
+        </C.GamesSection>
+        <S.PageFooter><span>{copy.home.footerMade} <em>{copy.home.footerEmphasis}</em></span><span><Icon name="check" size={15}/> {copy.home.footerProgress}</span></S.PageFooter>
+      </L.MainContent>
+    </L.AppShell>
   );
 }

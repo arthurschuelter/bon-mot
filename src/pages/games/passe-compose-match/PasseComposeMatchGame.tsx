@@ -1,8 +1,8 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import '../../../App.css';
 import LanguageSwitcher from '../../../components/LanguageSwitcher';
 import Sidebar from '../../../components/Sidebar';
+import * as L from '../../../components/Layout.styles';
 import { matchSentences } from '../../../data/passeComposeMatch';
 import type { MatchSentence } from '../../../data/passeComposeMatch';
 import { topicPath } from '../../../data/topics';
@@ -122,23 +122,23 @@ export default function PasseComposeMatchGame({ topic, sentences = matchSentence
   const start = () => dispatch({ type: 'start', ...deal(sentences, total, distractors) });
 
   return (
-    <div className="app-shell">
+    <L.AppShell>
       <Sidebar />
-      <main className="main-content">
-        <header className="topbar">
-          <div className="breadcrumb"><a href="/">{copy.common.practiceRoom}</a> <span>/</span> <strong>{gameCopy.title.toLocaleUpperCase()}</strong></div>
-          <div className="topbar-tools">
+      <L.MainContent>
+        <L.Topbar>
+          <L.Breadcrumb><a href="/">{copy.common.practiceRoom}</a> <span>/</span> <strong>{gameCopy.title.toLocaleUpperCase()}</strong></L.Breadcrumb>
+          <L.TopbarTools>
             <LanguageSwitcher />
             <S.BackLink href={topicPath(topic.slug)}>{copy.common.backLink(topicCopy.title)}</S.BackLink>
-          </div>
-        </header>
+          </L.TopbarTools>
+        </L.Topbar>
         <S.Page>
           {state.phase === 'intro' && <Intro total={total} onStart={start} />}
           {state.phase === 'playing' && <Playing state={state} dispatch={dispatch} />}
           {state.phase === 'done' && <Done state={state} onRestart={start} topic={topic} />}
         </S.Page>
-      </main>
-    </div>
+      </L.MainContent>
+    </L.AppShell>
   );
 }
 
@@ -147,7 +147,7 @@ function Intro({ total, onStart }: { total: number; onStart: () => void }) {
 
   return (
     <section aria-labelledby="pcm-title">
-      <div className="eyebrow"><span className="eyebrow-line" /> {copy.passeComposeMatch.eyebrow}</div>
+      <L.Eyebrow><L.EyebrowLine /> {copy.passeComposeMatch.eyebrow}</L.Eyebrow>
       <S.Title id="pcm-title">{copy.passeComposeMatch.titleLead} <em>{copy.passeComposeMatch.titleEmphasis}</em></S.Title>
       <S.Lead>{copy.passeComposeMatch.lead}</S.Lead>
       <S.Steps>
@@ -358,7 +358,7 @@ function Done({ state, onRestart, topic }: { state: State; onRestart: () => void
 
   return (
     <section aria-labelledby="pcm-done">
-      <div className="eyebrow"><span className="eyebrow-line" /> {copy.passeComposeMatch.doneEyebrow}</div>
+      <L.Eyebrow><L.EyebrowLine /> {copy.passeComposeMatch.doneEyebrow}</L.Eyebrow>
       <S.Title id="pcm-done"><em>{copy.passeComposeMatch.doneTitle}</em></S.Title>
       <S.Lead>{copy.passeComposeMatch.doneLead(state.sentences.length, first, second)}</S.Lead>
       <S.Review>

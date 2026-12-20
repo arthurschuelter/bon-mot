@@ -1,7 +1,7 @@
 import { useReducer } from 'react';
-import '../../../App.css';
 import LanguageSwitcher from '../../../components/LanguageSwitcher';
 import Sidebar from '../../../components/Sidebar';
+import * as L from '../../../components/Layout.styles';
 import { passeComposeQuestions } from '../../../data/passeCompose';
 import type { PasseComposeQuestion } from '../../../data/passeCompose';
 import { topicPath } from '../../../data/topics';
@@ -125,23 +125,23 @@ export default function PasseComposeGame({ topic, questions = passeComposeQuesti
   const start = () => dispatch({ type: 'start', rounds: dealRounds(questions, total) });
 
   return (
-    <div className="app-shell">
+    <L.AppShell>
       <Sidebar />
-      <main className="main-content">
-        <header className="topbar">
-          <div className="breadcrumb"><a href="/">{copy.common.practiceRoom}</a> <span>/</span> <strong>{topicCopy.title.toLocaleUpperCase()}</strong></div>
-          <div className="topbar-tools">
+      <L.MainContent>
+        <L.Topbar>
+          <L.Breadcrumb><a href="/">{copy.common.practiceRoom}</a> <span>/</span> <strong>{topicCopy.title.toLocaleUpperCase()}</strong></L.Breadcrumb>
+          <L.TopbarTools>
             <LanguageSwitcher />
             <S.BackLink href={topicPath(topic.slug)}>{copy.common.backLink(topicCopy.title)}</S.BackLink>
-          </div>
-        </header>
+          </L.TopbarTools>
+        </L.Topbar>
         <S.Page>
           {state.phase === 'intro' && <Intro total={total} onStart={start} />}
           {state.phase === 'playing' && <Playing state={state} dispatch={dispatch} />}
           {state.phase === 'done' && <Done rounds={state.rounds} outcomes={state.outcomes} onRestart={start} topic={topic} />}
         </S.Page>
-      </main>
-    </div>
+      </L.MainContent>
+    </L.AppShell>
   );
 }
 
@@ -150,7 +150,7 @@ function Intro({ total, onStart }: { total: number; onStart: () => void }) {
 
   return (
     <section aria-labelledby="pc-title">
-      <div className="eyebrow"><span className="eyebrow-line" /> {copy.passeCompose.eyebrow}</div>
+      <L.Eyebrow><L.EyebrowLine /> {copy.passeCompose.eyebrow}</L.Eyebrow>
       <S.Title id="pc-title">{copy.passeCompose.titleLead} <em>{copy.passeCompose.titleEmphasis}</em></S.Title>
       <S.Lead>{copy.passeCompose.lead}</S.Lead>
       <S.Steps>
@@ -233,7 +233,7 @@ function Done({ rounds, outcomes, onRestart, topic }: { rounds: Round[]; outcome
 
   return (
     <section aria-labelledby="pc-done">
-      <div className="eyebrow"><span className="eyebrow-line" /> {copy.passeCompose.doneEyebrow}</div>
+      <L.Eyebrow><L.EyebrowLine /> {copy.passeCompose.doneEyebrow}</L.Eyebrow>
       <S.Title id="pc-done"><em>{copy.passeCompose.doneTitle}</em></S.Title>
       <S.Lead>{copy.passeCompose.doneLead(rounds.length, first, second)}</S.Lead>
       <S.Review>

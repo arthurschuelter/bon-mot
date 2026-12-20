@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import Icon from './Icon';
+import * as S from './Sidebar.styles';
 
 const storageKey = 'bon-mot.sidebar-collapsed';
 
@@ -32,15 +33,14 @@ function Sidebar() {
   const navTitle = (label: string) => (collapsed ? label : undefined);
 
   return (
-    <aside className={`sidebar${collapsed ? ' is-collapsed' : ''}`}>
-      <div className="sidebar-head">
-        <a className="brand" href="/" aria-label={copy.sidebar.homeLabel} title={collapsed ? copy.sidebar.homeLabel : undefined}>
-          <span className="brand-mark">b.</span>
-          <span className="brand-word">bon mot<span className="brand-dot">.</span></span>
-        </a>
-        <button
+    <S.SidebarContainer $collapsed={collapsed}>
+      <S.SidebarHead $collapsed={collapsed}>
+        <S.Brand href="/" aria-label={copy.sidebar.homeLabel} title={collapsed ? copy.sidebar.homeLabel : undefined}>
+          <S.BrandMark>b.</S.BrandMark>
+          <S.BrandWord $collapsed={collapsed}>bon mot<S.BrandDot>.</S.BrandDot></S.BrandWord>
+        </S.Brand>
+        <S.SidebarToggle
           type="button"
-          className="sidebar-toggle"
           onClick={() => setCollapsed(value => !value)}
           aria-expanded={!collapsed}
           aria-controls="sidebar-navigation"
@@ -48,29 +48,29 @@ function Sidebar() {
           title={toggleLabel}
         >
           <Icon name={collapsed ? 'expand' : 'collapse'} size={17} />
-        </button>
-      </div>
-      <div className="sidebar-label">{copy.sidebar.sectionLabel}</div>
-      <nav className="side-nav" id="sidebar-navigation" aria-label={copy.sidebar.mainNavigation}>
-        <a className="nav-item active" href="/" aria-label={copy.sidebar.practiceRoom} title={navTitle(copy.sidebar.practiceRoom)}>
-          <Icon name="grid" size={18} /> <span className="nav-text">{copy.sidebar.practiceRoom}</span><span className="nav-indicator" />
-        </a>
-        <a className="nav-item" href="#library" aria-label={copy.sidebar.grammarLibrary} title={navTitle(copy.sidebar.grammarLibrary)}>
-          <Icon name="book" size={18} /> <span className="nav-text">{copy.sidebar.grammarLibrary}</span>
-        </a>
-      </nav>
-      <div className="sidebar-bottom">
-        <div className="streak-card" title={collapsed ? `${copy.sidebar.streakTitle} · ${copy.sidebar.streakText}` : undefined}>
-          <div className="streak-icon">✳</div>
-          <div className="streak-text"><strong>{copy.sidebar.streakTitle}</strong><span>{copy.sidebar.streakText}</span></div>
-        </div>
-        <div className="profile" title={collapsed ? `${copy.sidebar.greeting} · ${copy.sidebar.learningSpace}` : undefined}>
-          <div className="avatar">A</div>
-          <div className="profile-info"><strong>{copy.sidebar.greeting}</strong><span>{copy.sidebar.learningSpace}</span></div>
-          <span className="profile-more">···</span>
-        </div>
-      </div>
-    </aside>
+        </S.SidebarToggle>
+      </S.SidebarHead>
+      <S.SidebarLabel $collapsed={collapsed}>{copy.sidebar.sectionLabel}</S.SidebarLabel>
+      <S.SideNav id="sidebar-navigation" aria-label={copy.sidebar.mainNavigation}>
+        <S.NavItem $active $collapsed={collapsed} href="/" aria-label={copy.sidebar.practiceRoom} title={navTitle(copy.sidebar.practiceRoom)}>
+          <Icon name="grid" size={18} /> <S.NavText $collapsed={collapsed}>{copy.sidebar.practiceRoom}</S.NavText><S.NavIndicator $collapsed={collapsed} />
+        </S.NavItem>
+        <S.NavItem $collapsed={collapsed} href="#library" aria-label={copy.sidebar.grammarLibrary} title={navTitle(copy.sidebar.grammarLibrary)}>
+          <Icon name="book" size={18} /> <S.NavText $collapsed={collapsed}>{copy.sidebar.grammarLibrary}</S.NavText>
+        </S.NavItem>
+      </S.SideNav>
+      <S.SidebarBottom>
+        <S.StreakCard $collapsed={collapsed} title={collapsed ? `${copy.sidebar.streakTitle} · ${copy.sidebar.streakText}` : undefined}>
+          <S.StreakIcon>✳</S.StreakIcon>
+          <S.StreakText $collapsed={collapsed}><strong>{copy.sidebar.streakTitle}</strong><span>{copy.sidebar.streakText}</span></S.StreakText>
+        </S.StreakCard>
+        <S.Profile $collapsed={collapsed} title={collapsed ? `${copy.sidebar.greeting} · ${copy.sidebar.learningSpace}` : undefined}>
+          <S.Avatar>A</S.Avatar>
+          <S.ProfileInfo $collapsed={collapsed}><strong>{copy.sidebar.greeting}</strong><span>{copy.sidebar.learningSpace}</span></S.ProfileInfo>
+          <S.ProfileMore $collapsed={collapsed}>···</S.ProfileMore>
+        </S.Profile>
+      </S.SidebarBottom>
+    </S.SidebarContainer>
   );
 }
 

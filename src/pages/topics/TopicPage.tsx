@@ -1,9 +1,12 @@
+import * as C from '../../components/Catalog.styles';
 import CatalogCard from '../../components/CatalogCard';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
+import * as L from '../../components/Layout.styles';
 import Sidebar from '../../components/Sidebar';
 import { games } from '../../data/games';
 import type { Topic } from '../../data/topics';
 import { useI18n } from '../../i18n';
+import * as S from './TopicPage.styles';
 
 const weekInMilliseconds = 7 * 24 * 60 * 60 * 1000;
 
@@ -15,27 +18,27 @@ export default function TopicPage({ topic }: { topic: Topic }) {
   const now = Date.now();
 
   return (
-    <div className="app-shell">
+    <L.AppShell>
       <Sidebar />
-      <main className="main-content">
-        <header className="topbar">
-          <nav className="breadcrumb" aria-label={copy.common.breadcrumb}>
+      <L.MainContent>
+        <L.Topbar>
+          <L.Breadcrumb as="nav" aria-label={copy.common.breadcrumb}>
             <a href="/">{copy.common.practiceRoom}</a><span aria-hidden="true">/</span><strong aria-current="page">{topicCopy.title}</strong>
-          </nav>
+          </L.Breadcrumb>
           <LanguageSwitcher />
-        </header>
-        <section className="topic-intro" aria-labelledby="topic-title">
-          <div className="eyebrow"><span className="eyebrow-line" />{copy.catalog.categories[topic.category]}</div>
+        </L.Topbar>
+        <S.TopicIntro aria-labelledby="topic-title">
+          <S.TopicEyebrow><L.EyebrowLine />{copy.catalog.categories[topic.category]}</S.TopicEyebrow>
           <h1 id="topic-title">{topicCopy.title}</h1>
           <p>{topicCopy.description}</p>
-        </section>
-        <section className="games-section topic-games" aria-labelledby="topic-games-heading">
+        </S.TopicIntro>
+        <C.GamesSection aria-labelledby="topic-games-heading">
           {!hasGames ? (
-            <div className="section-heading"><h2 id="topic-games-heading">{copy.topic.noGamesLead} <em>{copy.topic.noGamesEmphasis}</em></h2></div>
+            <C.SectionHeading><h2 id="topic-games-heading">{copy.topic.noGamesLead} <em>{copy.topic.noGamesEmphasis}</em></h2></C.SectionHeading>
           ) : (
-            <div className="section-heading"><h2 id="topic-games-heading">{copy.topic.chooseLead} <em>{copy.topic.chooseEmphasis}</em></h2></div>
+            <C.SectionHeading><h2 id="topic-games-heading">{copy.topic.chooseLead} <em>{copy.topic.chooseEmphasis}</em></h2></C.SectionHeading>
           )}
-          <div className="games-grid">
+          <S.TopicGamesGrid>
             {topicGames.map(({ slug, icon, tone, createdAt }) => {
               const gameCopy = copy.catalog.games[slug];
               const age = now - Date.parse(createdAt);
@@ -52,9 +55,9 @@ export default function TopicPage({ topic }: { topic: Topic }) {
                 />
               );
             })}
-          </div>
-        </section>
-      </main>
-    </div>
+          </S.TopicGamesGrid>
+        </C.GamesSection>
+      </L.MainContent>
+    </L.AppShell>
   );
 }
