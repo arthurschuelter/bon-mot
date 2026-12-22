@@ -8,7 +8,10 @@ import { useI18n } from './i18n';
 import HomePage from './pages/home/HomePage';
 import TopicPage from './pages/topics/TopicPage';
 import LibraryPage from './pages/library/LibraryPage';
+import VocabularyPage from './pages/vocabulary/VocabularyPage';
+import VocabularyCategoryPage from './pages/vocabulary/VocabularyCategoryPage';
 import GamePlaceholder from './pages/games/GamePlaceholder';
+import { vocabularyCategories } from './data/vocabulary';
 import PasseComposeGame from './pages/games/passe-compose';
 import PasseComposeMatchGame from './pages/games/passe-compose-match';
 
@@ -30,6 +33,23 @@ function App() {
   const { copy } = useI18n();
   const { pathname } = window.location;
   if (pathname === '/library' || pathname === '/library/') return <LibraryPage />;
+  if (pathname === '/vocabulary' || pathname === '/vocabulary/') return <VocabularyPage />;
+
+  const vocabularyMatch = pathname.match(/^\/vocabulary\/([^/]+)\/?$/);
+  if (vocabularyMatch) {
+    const slug = decodeSlug(vocabularyMatch[1]);
+    const category = vocabularyCategories.find(item => item.slug === slug);
+    if (!category) {
+      return (
+        <P.PlaceholderPage>
+          <P.PlaceholderTopbar><LanguageSwitcher /></P.PlaceholderTopbar>
+          <p>{copy.notFound.vocabulary}</p>
+          <a href="/vocabulary">{copy.notFound.backVocabulary}</a>
+        </P.PlaceholderPage>
+      );
+    }
+    return <VocabularyCategoryPage category={category} />;
+  }
 
   const match = pathname.match(/^\/(topics|games)\/([^/]+)\/?$/);
   if (!match) return <HomePage />;

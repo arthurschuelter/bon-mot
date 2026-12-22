@@ -14,6 +14,7 @@ export const en: Messages = {
     mainNavigation: 'Main navigation',
     practiceRoom: 'Practice room',
     grammarLibrary: 'Grammar library',
+    vocabulary: 'Vocabulary',
     streakTitle: 'Petit à petit',
     streakText: 'A little every day.',
     greeting: 'Bonjour!',
@@ -94,6 +95,45 @@ export const en: Messages = {
       }
     }
   },
+  vocabulary: {
+    breadcrumbPage: 'VOCABULARY',
+    eyebrow: 'WORD BANK · A1–B1',
+    titleLead: 'Vocabulary',
+    titleEmphasis: 'library.',
+    lead: 'Collect the words you need for everyday French. Browse a theme, then practice it in the games.',
+    sectionLead: 'Choose a',
+    sectionEmphasis: 'theme.',
+    openCategory: (title) => `Open ${title}`,
+    emptyTitle: 'Words are on their way.',
+    emptyText: 'This vocabulary category is empty for now. Come back soon for new word lists and practice.',
+    backToVocabulary: 'Back to vocabulary',
+    categories: {
+      'everyday-life': {
+        title: 'Everyday life',
+        description: 'Useful words for routines, errands, and the little moments of the day.'
+      },
+      'food-and-drink': {
+        title: 'Food & drink',
+        description: 'Order, cook, and talk about what is on the table.'
+      },
+      travel: {
+        title: 'Travel',
+        description: 'Get around, ask for directions, and make the most of a trip.'
+      },
+      'home-and-family': {
+        title: 'Home & family',
+        description: 'Words for the people and places that feel close.'
+      },
+      'work-and-study': {
+        title: 'Work & study',
+        description: 'Talk about projects, schedules, and learning.'
+      },
+      'nature-and-weather': {
+        title: 'Nature & weather',
+        description: 'Describe the sky, the seasons, and the world outside.'
+      }
+    }
+  },
   placeholder: {
     panelTitle: 'Your game goes here.',
     panelText: 'This is a blank page template for a future minigame.'
@@ -101,7 +141,9 @@ export const en: Messages = {
   notFound: {
     topic: "We couldn't find that topic.",
     practice: "We couldn't find that practice.",
-    back: 'Back to the practice room'
+    vocabulary: "We couldn't find that vocabulary category.",
+    back: 'Back to the practice room',
+    backVocabulary: 'Back to vocabulary'
   },
   catalog: {
     categories: {

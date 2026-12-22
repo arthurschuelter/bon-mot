@@ -1,5 +1,6 @@
 import type { GameSlug } from '../data/games';
 import type { TopicCategory, TopicSlug } from '../data/topics';
+import type { VocabularyCategorySlug } from '../data/vocabulary';
 
 // Supported interface languages. Add a locale here, create its dictionary in
 // this folder, and register it in index.tsx; the typed Messages shape keeps
@@ -36,6 +37,26 @@ export interface LibraryMessages {
   openEntry: (title: string) => string;
   practiceLabel: (title: string) => string;
   entries: Record<TopicSlug, LibraryEntryCopy>;
+}
+
+export interface VocabularyCategoryCopy {
+  title: string;
+  description: string;
+}
+
+export interface VocabularyMessages {
+  breadcrumbPage: string;
+  eyebrow: string;
+  titleLead: string;
+  titleEmphasis: string;
+  lead: string;
+  sectionLead: string;
+  sectionEmphasis: string;
+  openCategory: (title: string) => string;
+  emptyTitle: string;
+  emptyText: string;
+  backToVocabulary: string;
+  categories: Record<VocabularyCategorySlug, VocabularyCategoryCopy>;
 }
 
 export interface GameCopy {
@@ -143,6 +164,7 @@ export interface Messages {
     mainNavigation: string;
     practiceRoom: string;
     grammarLibrary: string;
+    vocabulary: string;
     streakTitle: string;
     streakText: string;
     greeting: string;
@@ -175,6 +197,7 @@ export interface Messages {
     chooseEmphasis: string;
   };
   library: LibraryMessages;
+  vocabulary: VocabularyMessages;
   placeholder: {
     panelTitle: string;
     panelText: string;
@@ -182,7 +205,9 @@ export interface Messages {
   notFound: {
     topic: string;
     practice: string;
+    vocabulary: string;
     back: string;
+    backVocabulary: string;
   };
   catalog: CatalogMessages;
   common: CommonMessages;

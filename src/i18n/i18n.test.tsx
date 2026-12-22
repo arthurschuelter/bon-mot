@@ -88,6 +88,18 @@ test('translates the grammar library', () => {
   expect(navigation.getByRole('link', { name: 'Gramática' })).toHaveAttribute('aria-current', 'page');
 });
 
+test('translates the vocabulary library', () => {
+  window.history.replaceState(null, '', '/vocabulary');
+  renderApp();
+
+  userEvent.click(screen.getByRole('button', { name: 'Português' }));
+
+  expect(screen.getByRole('heading', { level: 1, name: /biblioteca de vocabulário/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Abrir Dia a dia' })).toHaveAttribute('href', '/vocabulary/everyday-life');
+  const navigation = within(screen.getByRole('navigation', { name: 'Navegação principal' }));
+  expect(navigation.getByRole('link', { name: 'Vocabulário' })).toHaveAttribute('aria-current', 'page');
+});
+
 test('restores a stored language on the next visit', () => {
   window.localStorage.setItem('bon-mot.locale', 'fr');
   renderApp();

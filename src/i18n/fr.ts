@@ -14,6 +14,7 @@ export const fr: Messages = {
     mainNavigation: 'Navigation principale',
     practiceRoom: 'Salle de pratique',
     grammarLibrary: 'Bibliothèque de grammaire',
+    vocabulary: 'Vocabulaire',
     streakTitle: 'Petit à petit',
     streakText: 'Un peu chaque jour.',
     greeting: 'Bonjour !',
@@ -94,6 +95,45 @@ export const fr: Messages = {
       }
     }
   },
+  vocabulary: {
+    breadcrumbPage: 'VOCABULAIRE',
+    eyebrow: 'BANQUE DE MOTS · A1–B1',
+    titleLead: 'La bibliothèque',
+    titleEmphasis: 'de vocabulaire.',
+    lead: 'Rassemblez les mots dont vous avez besoin pour le français du quotidien. Parcourez un thème, puis entraînez-vous dans les jeux.',
+    sectionLead: 'Choisissez un',
+    sectionEmphasis: 'thème.',
+    openCategory: (title) => `Ouvrir ${title}`,
+    emptyTitle: 'Les mots arrivent bientôt.',
+    emptyText: 'Cette catégorie de vocabulaire est encore vide. Revenez bientôt pour de nouvelles listes et des exercices.',
+    backToVocabulary: 'Retour au vocabulaire',
+    categories: {
+      'everyday-life': {
+        title: 'Vie quotidienne',
+        description: 'Des mots utiles pour les routines, les courses et les petits moments de la journée.'
+      },
+      'food-and-drink': {
+        title: 'Nourriture et boissons',
+        description: 'Commandez, cuisinez et parlez de ce qui est sur la table.'
+      },
+      travel: {
+        title: 'Voyages',
+        description: 'Déplacez-vous, demandez votre chemin et profitez du voyage.'
+      },
+      'home-and-family': {
+        title: 'Maison et famille',
+        description: 'Des mots pour les personnes et les lieux qui nous sont proches.'
+      },
+      'work-and-study': {
+        title: 'Travail et études',
+        description: 'Parlez de projets, d’horaires et d’apprentissage.'
+      },
+      'nature-and-weather': {
+        title: 'Nature et météo',
+        description: 'Décrivez le ciel, les saisons et le monde extérieur.'
+      }
+    }
+  },
   placeholder: {
     panelTitle: 'Votre jeu prendra place ici.',
     panelText: 'Ceci est un modèle de page vierge pour un futur mini-jeu.'
@@ -101,7 +141,9 @@ export const fr: Messages = {
   notFound: {
     topic: "Nous n'avons pas trouvé ce sujet.",
     practice: "Nous n'avons pas trouvé cet exercice.",
-    back: 'Retour à la salle de pratique'
+    vocabulary: "Nous n'avons pas trouvé cette catégorie de vocabulaire.",
+    back: 'Retour à la salle de pratique',
+    backVocabulary: 'Retour au vocabulaire'
   },
   catalog: {
     categories: {

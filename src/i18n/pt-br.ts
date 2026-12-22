@@ -14,6 +14,7 @@ export const pt: Messages = {
     mainNavigation: 'Navegação principal',
     practiceRoom: 'Sala de prática',
     grammarLibrary: 'Gramática',
+    vocabulary: 'Vocabulário',
     streakTitle: 'Petit à petit',
     streakText: 'Um pouco a cada dia.',
     greeting: 'Bonjour!',
@@ -94,6 +95,45 @@ export const pt: Messages = {
       }
     }
   },
+  vocabulary: {
+    breadcrumbPage: 'VOCABULÁRIO',
+    eyebrow: 'BANCO DE PALAVRAS · A1–B1',
+    titleLead: 'Biblioteca de',
+    titleEmphasis: 'vocabulário.',
+    lead: 'Reúna as palavras que você precisa para o francês do dia a dia. Explore um tema e depois pratique nos jogos.',
+    sectionLead: 'Escolha um',
+    sectionEmphasis: 'tema.',
+    openCategory: (title) => `Abrir ${title}`,
+    emptyTitle: 'As palavras estão a caminho.',
+    emptyText: 'Esta categoria de vocabulário ainda está vazia. Volte em breve para novas listas e práticas.',
+    backToVocabulary: 'Voltar ao vocabulário',
+    categories: {
+      'everyday-life': {
+        title: 'Dia a dia',
+        description: 'Palavras úteis para rotinas, tarefas e os pequenos momentos do dia.'
+      },
+      'food-and-drink': {
+        title: 'Comida e bebida',
+        description: 'Peça, cozinhe e fale sobre o que está à mesa.'
+      },
+      travel: {
+        title: 'Viagens',
+        description: 'Circule, peça informações e aproveite bem a viagem.'
+      },
+      'home-and-family': {
+        title: 'Casa e família',
+        description: 'Palavras para as pessoas e os lugares que são próximos.'
+      },
+      'work-and-study': {
+        title: 'Trabalho e estudo',
+        description: 'Fale sobre projetos, horários e aprendizado.'
+      },
+      'nature-and-weather': {
+        title: 'Natureza e clima',
+        description: 'Descreva o céu, as estações e o mundo lá fora.'
+      }
+    }
+  },
   placeholder: {
     panelTitle: 'Seu jogo vai ficar aqui.',
     panelText: 'Esta é uma página em branco, modelo para um futuro minijogo.'
@@ -101,7 +141,9 @@ export const pt: Messages = {
   notFound: {
     topic: 'Não encontramos esse tópico.',
     practice: 'Não encontramos esse exercício.',
-    back: 'Voltar para a sala de prática'
+    vocabulary: 'Não encontramos essa categoria de vocabulário.',
+    back: 'Voltar para a sala de prática',
+    backVocabulary: 'Voltar ao vocabulário'
   },
   catalog: {
     categories: {

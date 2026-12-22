@@ -85,6 +85,31 @@ test('opens the grammar library and links each reference to practice', () => {
   expect(library.getByRole('link', { name: /open the passé composé reference/i })).toHaveAttribute('href', '/topics/passe-compose');
 });
 
+test('opens the vocabulary library and links each category to its page', () => {
+  window.history.replaceState(null, '', '/vocabulary');
+  renderApp();
+
+  expect(screen.getByRole('heading', { level: 1, name: /vocabulary library/i })).toBeInTheDocument();
+
+  const navigation = within(screen.getByRole('navigation', { name: /main navigation/i }));
+  const vocabularyLink = navigation.getByRole('link', { name: /vocabulary/i });
+  expect(vocabularyLink).toHaveAttribute('href', '/vocabulary');
+  expect(vocabularyLink).toHaveAttribute('aria-current', 'page');
+
+  const vocabulary = within(screen.getByRole('region', { name: /choose a theme/i }));
+  expect(vocabulary.getAllByRole('link')).toHaveLength(6);
+  expect(vocabulary.getByRole('link', { name: /open everyday life/i })).toHaveAttribute('href', '/vocabulary/everyday-life');
+});
+
+test('shows an empty vocabulary category with a way back', () => {
+  window.history.replaceState(null, '', '/vocabulary/food-and-drink');
+  renderApp();
+
+  expect(screen.getByRole('heading', { level: 1, name: 'Food & drink' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: /words are on their way/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /back to vocabulary/i })).toHaveAttribute('href', '/vocabulary');
+});
+
 test('the Passé composé topic lists both of its games', () => {
   window.history.replaceState(null, '', '/topics/passe-compose');
   renderApp();
