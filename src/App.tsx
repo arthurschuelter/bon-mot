@@ -7,6 +7,7 @@ import type { Topic } from './data/topics';
 import { useI18n } from './i18n';
 import HomePage from './pages/home/HomePage';
 import TopicPage from './pages/topics/TopicPage';
+import LibraryPage from './pages/library/LibraryPage';
 import GamePlaceholder from './pages/games/GamePlaceholder';
 import PasseComposeGame from './pages/games/passe-compose';
 import PasseComposeMatchGame from './pages/games/passe-compose-match';
@@ -27,7 +28,10 @@ function decodeSlug(slug: string) {
 
 function App() {
   const { copy } = useI18n();
-  const match = window.location.pathname.match(/^\/(topics|games)\/([^/]+)\/?$/);
+  const { pathname } = window.location;
+  if (pathname === '/library' || pathname === '/library/') return <LibraryPage />;
+
+  const match = pathname.match(/^\/(topics|games)\/([^/]+)\/?$/);
   if (!match) return <HomePage />;
 
   const [, section, pathSlug] = match;

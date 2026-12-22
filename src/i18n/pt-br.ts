@@ -45,6 +45,55 @@ export const pt: Messages = {
     chooseLead: 'Escolha um',
     chooseEmphasis: 'jogo.'
   },
+  library: {
+    breadcrumbPage: 'GRAMÁTICA',
+    eyebrow: 'REFERÊNCIA · A1–B1',
+    titleLead: 'Biblioteca de',
+    titleEmphasis: 'gramática.',
+    lead: 'Explicações curtas e tranquilas sobre os pontos que você pratica nos jogos. Leia uma nota, veja um exemplo e depois experimente.',
+    sectionLead: 'Explore as',
+    sectionEmphasis: 'fichas.',
+    openEntry: (title) => `Abrir a ficha de ${title}`,
+    practiceLabel: (title) => `Praticar ${title}`,
+    entries: {
+      'passe-compose': {
+        title: 'Passé composé',
+        summary: 'O passado concluído: avoir ou être no presente, seguido de um particípio passado.',
+        example: 'Hier, j’ai fini mon livre.',
+        level: 'A2'
+      },
+      imparfait: {
+        title: 'Imparfait',
+        summary: 'O passado do cenário: hábitos, descrições e ações que costumavam acontecer.',
+        example: 'Quand j’étais petit, je lisais chaque soir.',
+        level: 'A2'
+      },
+      'past-tense-mix': {
+        title: 'Passé composé x imparfait',
+        summary: 'Escolha o tempo perguntando se a ação é um evento concluído ou o cenário ao redor dele.',
+        example: 'Je lisais quand le téléphone a sonné.',
+        level: 'B1'
+      },
+      'present-tense': {
+        title: 'Presente',
+        summary: 'Verbos regulares e irregulares comuns para o que acontece agora, hábitos e verdades gerais.',
+        example: 'Nous prenons le café chaque matin.',
+        level: 'A1'
+      },
+      agreement: {
+        title: 'Concordância dos adjetivos',
+        summary: 'Os adjetivos acompanham o gênero e o número do substantivo, com algumas formas irregulares.',
+        example: 'Une petite maison, des jardins fleuris.',
+        level: 'A1'
+      },
+      pronouns: {
+        title: 'Pronomes',
+        summary: 'Substitua pessoas e coisas por pronomes diretos, indiretos e tônicos.',
+        example: 'Je le vois demain.',
+        level: 'A2'
+      }
+    }
+  },
   placeholder: {
     panelTitle: 'Seu jogo vai ficar aqui.',
     panelText: 'Esta é uma página em branco, modelo para um futuro minijogo.'

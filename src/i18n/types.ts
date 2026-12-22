@@ -18,6 +18,26 @@ export interface TopicCopy {
   description: string;
 }
 
+export interface LibraryEntryCopy {
+  title: string;
+  summary: string;
+  example: string;
+  level: string;
+}
+
+export interface LibraryMessages {
+  breadcrumbPage: string;
+  eyebrow: string;
+  titleLead: string;
+  titleEmphasis: string;
+  lead: string;
+  sectionLead: string;
+  sectionEmphasis: string;
+  openEntry: (title: string) => string;
+  practiceLabel: (title: string) => string;
+  entries: Record<TopicSlug, LibraryEntryCopy>;
+}
+
 export interface GameCopy {
   title: string;
   description: string;
@@ -154,6 +174,7 @@ export interface Messages {
     chooseLead: string;
     chooseEmphasis: string;
   };
+  library: LibraryMessages;
   placeholder: {
     panelTitle: string;
     panelText: string;

@@ -45,6 +45,55 @@ export const fr: Messages = {
     chooseLead: 'Choisissez un',
     chooseEmphasis: 'jeu.'
   },
+  library: {
+    breadcrumbPage: 'GRAMMAIRE',
+    eyebrow: 'RÉFÉRENCE · A1–B1',
+    titleLead: 'La bibliothèque',
+    titleEmphasis: 'de grammaire.',
+    lead: 'Des explications courtes et calmes sur les points que vous travaillez dans les jeux. Lisez une note, regardez un exemple, puis essayez.',
+    sectionLead: 'Parcourez les',
+    sectionEmphasis: 'fiches.',
+    openEntry: (title) => `Ouvrir la fiche ${title}`,
+    practiceLabel: (title) => `Pratiquer ${title}`,
+    entries: {
+      'passe-compose': {
+        title: 'Passé composé',
+        summary: 'Le passé accompli : avoir ou être au présent, suivi d’un participe passé.',
+        example: 'Hier, j’ai fini mon livre.',
+        level: 'A2'
+      },
+      imparfait: {
+        title: 'Imparfait',
+        summary: 'Le passé du décor : habitudes, descriptions et actions qui se répétaient.',
+        example: 'Quand j’étais petit, je lisais chaque soir.',
+        level: 'A2'
+      },
+      'past-tense-mix': {
+        title: 'Passé composé vs. imparfait',
+        summary: 'Choisissez le temps selon que l’action est un événement terminé ou le décor autour d’elle.',
+        example: 'Je lisais quand le téléphone a sonné.',
+        level: 'B1'
+      },
+      'present-tense': {
+        title: 'Présent',
+        summary: 'Les verbes réguliers et les irréguliers courants pour le présent, les habitudes et les vérités générales.',
+        example: 'Nous prenons le café chaque matin.',
+        level: 'A1'
+      },
+      agreement: {
+        title: 'Accord des adjectifs',
+        summary: 'L’adjectif s’accorde en genre et en nombre avec le nom, avec quelques formes irrégulières.',
+        example: 'Une petite maison, des jardins fleuris.',
+        level: 'A1'
+      },
+      pronouns: {
+        title: 'Pronoms',
+        summary: 'Remplacez les personnes et les choses par des pronoms directs, indirects ou toniques.',
+        example: 'Je le vois demain.',
+        level: 'A2'
+      }
+    }
+  },
   placeholder: {
     panelTitle: 'Votre jeu prendra place ici.',
     panelText: 'Ceci est un modèle de page vierge pour un futur mini-jeu.'

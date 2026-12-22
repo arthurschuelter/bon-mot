@@ -16,6 +16,8 @@ function readCollapsed(): boolean {
 function Sidebar() {
   const { copy } = useI18n();
   const [collapsed, setCollapsed] = useState(readCollapsed);
+  const pathname = window.location.pathname;
+  const onLibrary = pathname === '/library' || pathname.startsWith('/library/');
 
   useEffect(() => {
     document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
@@ -52,11 +54,11 @@ function Sidebar() {
       </S.SidebarHead>
       <S.SidebarLabel $collapsed={collapsed}>{copy.sidebar.sectionLabel}</S.SidebarLabel>
       <S.SideNav id="sidebar-navigation" aria-label={copy.sidebar.mainNavigation}>
-        <S.NavItem $active $collapsed={collapsed} href="/" aria-label={copy.sidebar.practiceRoom} title={navTitle(copy.sidebar.practiceRoom)}>
-          <Icon name="grid" size={18} /> <S.NavText $collapsed={collapsed}>{copy.sidebar.practiceRoom}</S.NavText><S.NavIndicator $collapsed={collapsed} />
+        <S.NavItem $active={!onLibrary} $collapsed={collapsed} href="/" aria-current={!onLibrary ? 'page' : undefined} aria-label={copy.sidebar.practiceRoom} title={navTitle(copy.sidebar.practiceRoom)}>
+          <Icon name="grid" size={18} /> <S.NavText $collapsed={collapsed}>{copy.sidebar.practiceRoom}</S.NavText>{!onLibrary && <S.NavIndicator $collapsed={collapsed} />}
         </S.NavItem>
-        <S.NavItem $collapsed={collapsed} href="#library" aria-label={copy.sidebar.grammarLibrary} title={navTitle(copy.sidebar.grammarLibrary)}>
-          <Icon name="book" size={18} /> <S.NavText $collapsed={collapsed}>{copy.sidebar.grammarLibrary}</S.NavText>
+        <S.NavItem $active={onLibrary} $collapsed={collapsed} href="/library" aria-current={onLibrary ? 'page' : undefined} aria-label={copy.sidebar.grammarLibrary} title={navTitle(copy.sidebar.grammarLibrary)}>
+          <Icon name="book" size={18} /> <S.NavText $collapsed={collapsed}>{copy.sidebar.grammarLibrary}</S.NavText>{onLibrary && <S.NavIndicator $collapsed={collapsed} />}
         </S.NavItem>
       </S.SideNav>
       <S.SidebarBottom>

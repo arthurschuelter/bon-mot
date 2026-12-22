@@ -45,6 +45,55 @@ export const en: Messages = {
     chooseLead: 'Choose a',
     chooseEmphasis: 'game.'
   },
+  library: {
+    breadcrumbPage: 'GRAMMAR LIBRARY',
+    eyebrow: 'REFERENCE · A1–B1',
+    titleLead: 'Grammar',
+    titleEmphasis: 'library.',
+    lead: 'Short, calm explanations of the points you practice in the games. Read a note, look at an example, then try it yourself.',
+    sectionLead: 'Browse the',
+    sectionEmphasis: 'reference.',
+    openEntry: (title) => `Open the ${title} reference`,
+    practiceLabel: (title) => `Practice ${title}`,
+    entries: {
+      'passe-compose': {
+        title: 'Passé composé',
+        summary: 'The completed past: avoir or être in the present, followed by a past participle.',
+        example: 'Hier, j’ai fini mon livre.',
+        level: 'A2'
+      },
+      imparfait: {
+        title: 'Imparfait',
+        summary: 'The background past: habits, descriptions, and actions that used to happen.',
+        example: 'Quand j’étais petit, je lisais chaque soir.',
+        level: 'A2'
+      },
+      'past-tense-mix': {
+        title: 'Passé composé vs. imparfait',
+        summary: 'Choose the tense by asking whether the action is a completed event or the scene around it.',
+        example: 'Je lisais quand le téléphone a sonné.',
+        level: 'B1'
+      },
+      'present-tense': {
+        title: 'Present tense',
+        summary: 'Regular and common irregular verbs for things happening now, habits, and general truths.',
+        example: 'Nous prenons le café chaque matin.',
+        level: 'A1'
+      },
+      agreement: {
+        title: 'Adjective agreement',
+        summary: 'Adjectives follow the noun’s gender and number, with a few irregular forms to learn.',
+        example: 'Une petite maison, des jardins fleuris.',
+        level: 'A1'
+      },
+      pronouns: {
+        title: 'Pronouns',
+        summary: 'Replace people and things with direct, indirect, and stressed pronouns.',
+        example: 'Je le vois demain.',
+        level: 'A2'
+      }
+    }
+  },
   placeholder: {
     panelTitle: 'Your game goes here.',
     panelText: 'This is a blank page template for a future minigame.'

@@ -68,6 +68,23 @@ test('lists topic hubs and filters them by category', () => {
   expect(catalog.getAllByRole('link')).toHaveLength(6);
 });
 
+test('opens the grammar library and links each reference to practice', () => {
+  window.history.replaceState(null, '', '/library');
+  renderApp();
+
+  expect(screen.getByRole('heading', { level: 1, name: /grammar library/i })).toBeInTheDocument();
+
+  const navigation = within(screen.getByRole('navigation', { name: /main navigation/i }));
+  const libraryLink = navigation.getByRole('link', { name: /grammar library/i });
+  expect(libraryLink).toHaveAttribute('href', '/library');
+  expect(libraryLink).toHaveAttribute('aria-current', 'page');
+  expect(navigation.getByRole('link', { name: /practice room/i })).not.toHaveAttribute('aria-current');
+
+  const library = within(screen.getByRole('region', { name: /browse the reference/i }));
+  expect(library.getAllByRole('link')).toHaveLength(6);
+  expect(library.getByRole('link', { name: /open the passé composé reference/i })).toHaveAttribute('href', '/topics/passe-compose');
+});
+
 test('the Passé composé topic lists both of its games', () => {
   window.history.replaceState(null, '', '/topics/passe-compose');
   renderApp();

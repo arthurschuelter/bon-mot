@@ -76,6 +76,18 @@ test('translates catalog copy on a topic page', () => {
   expect(catalog.getByRole('link', { name: /abrir complete o dia de ontem/i })).toHaveAttribute('href', '/games/passe-compose-match');
 });
 
+test('translates the grammar library', () => {
+  window.history.replaceState(null, '', '/library');
+  renderApp();
+
+  userEvent.click(screen.getByRole('button', { name: 'Português' }));
+
+  expect(screen.getByRole('heading', { level: 1, name: /biblioteca de gramática/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Abrir a ficha de Passé composé' })).toHaveAttribute('href', '/topics/passe-compose');
+  const navigation = within(screen.getByRole('navigation', { name: 'Navegação principal' }));
+  expect(navigation.getByRole('link', { name: 'Gramática' })).toHaveAttribute('aria-current', 'page');
+});
+
 test('restores a stored language on the next visit', () => {
   window.localStorage.setItem('bon-mot.locale', 'fr');
   renderApp();
