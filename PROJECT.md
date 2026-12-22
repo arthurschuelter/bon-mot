@@ -10,6 +10,8 @@ Bon Mot is a small French-learning web app built around short, approachable gram
 - A playable passé composé matching game at `/games/passe-compose-match`: learners drag (or tap) conjugated verbs from a bank, including a couple of wrong forms, into the blanks of several sentences at once, check them together, and get hints and a second try for misses. Its sentences live in `src/data/passeComposeMatch.ts`.
 - A language selector in the page header switches the interface between English, Portuguese, and French. The choice is remembered in the browser; the exercise sentences and grammar content stay in their original language.
 - A shared game placeholder that shows a game's title, category, level, and description until its interactive experience is implemented.
+- A grammar reference library at `/library`: short explanations and example sentences for each practice topic, with cards that link to the matching topic hub.
+- A vocabulary library at `/vocabulary`: theme cards for everyday life, food, travel, home, work, and nature. Each category has its own empty page for now, ready for word lists and practice later.
 - A warm visual system documented in [DESIGN_STYLE.md](DESIGN_STYLE.md).
 
 ## Technology
@@ -46,6 +48,8 @@ src/
   i18n/                  Interface language registry, typed message catalogs, and provider
   pages/home/            Practice-room page and its styled components
   pages/topics/          Topic hub and its game list
+  pages/library/         Grammar reference library and its styled components
+  pages/vocabulary/      Vocabulary themes and empty category pages
   pages/games/           Shared placeholder and future game experiences
   styles/GlobalStyle.ts  Global tokens, base rules, and reduced-motion styles
   App.tsx                Application entry component

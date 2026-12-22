@@ -33,6 +33,8 @@ src/
   i18n/                  Language registry, typed message catalogs, and provider
   pages/home/            Practice room
   pages/topics/          Topic hubs
+  pages/library/         Grammar reference library
+  pages/vocabulary/      Vocabulary themes and empty category pages
   pages/games/           Playable games and the shared placeholder
   styles/GlobalStyle.ts  Global tokens, base rules, and reduced-motion styles
   App.tsx                Route resolution and app entry component
@@ -54,4 +56,4 @@ npm test -- --watchAll=false
 npm run typecheck
 ```
 
-Tests use React Testing Library and cover the practice room, topic and game routes, both playable games, sidebar behavior, and interface translations. The GitHub Actions workflow in [`.github/workflows/test.yml`](.github/workflows/test.yml) runs type checking and the full test suite on every push to `main` and every pull request.
+Tests use React Testing Library and cover the practice room, topic and game routes, the grammar and vocabulary libraries, both playable games, sidebar behavior, and interface translations. The GitHub Actions workflow in [`.github/workflows/test.yml`](.github/workflows/test.yml) runs type checking and the full test suite on every push to `main` and every pull request.
