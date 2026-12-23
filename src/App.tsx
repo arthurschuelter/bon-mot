@@ -15,11 +15,19 @@ import GamePlaceholder from './pages/games/GamePlaceholder';
 import { vocabularyCategories } from './data/vocabulary';
 import PasseComposeGame from './pages/games/passe-compose';
 import PasseComposeMatchGame from './pages/games/passe-compose-match';
+import PasseComposeFillGame from './pages/games/passe-compose-fill';
+import PasseComposeChoiceGame from './pages/games/passe-compose-choice';
+import PasseComposeTranslateGame from './pages/games/passe-compose-translate';
+import PasseComposeHalvesGame from './pages/games/passe-compose-halves';
 
 // Games with a playable experience. Other catalog slugs fall back to the placeholder.
 const playableGames = new Map<string, ComponentType<{ topic: Topic }>>([
   ['passe-compose', PasseComposeGame],
-  ['passe-compose-match', PasseComposeMatchGame]
+  ['passe-compose-match', PasseComposeMatchGame],
+  ['passe-compose-fill', PasseComposeFillGame],
+  ['passe-compose-choice', PasseComposeChoiceGame],
+  ['passe-compose-translate', PasseComposeTranslateGame],
+  ['passe-compose-halves', PasseComposeHalvesGame]
 ]);
 
 function decodeSlug(slug: string) {

@@ -53,7 +53,7 @@ test('lists topic hubs and filters them by category', () => {
   const catalog = within(screen.getByRole('region', { name: /choose a topic/i }));
   const passeCompose = catalog.getByRole('link', { name: /^open passé composé$/i });
   expect(passeCompose).toHaveAttribute('href', '/topics/passe-compose');
-  expect(passeCompose).toHaveTextContent('2 games');
+  expect(passeCompose).toHaveTextContent('6 games');
   expect(catalog.getAllByRole('link')).toHaveLength(6);
   expect(catalog.getAllByRole('link').every(link => link.getAttribute('href')?.startsWith('/topics/'))).toBe(true);
 
@@ -100,6 +100,13 @@ test('opens a dedicated grammar reference entry page with a link to practice', (
   expect(points.getAllByRole('listitem')).toHaveLength(3);
   expect(screen.getByText('subject + avoir / être + past participle')).toBeInTheDocument();
   expect(screen.getByText('Yesterday I finished my book.')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: /full reference/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 3, name: /irregular past participles/i })).toBeInTheDocument();
+  expect(screen.getAllByRole('columnheader', { name: 'Past participle' })).toHaveLength(2);
+  expect(screen.getByText('acquérir')).toBeInTheDocument();
+  expect(screen.getByText('se sont levés / levées')).toBeInTheDocument();
+  expect(screen.getByText('Est-ce que tu t’es reposé ?')).toBeInTheDocument();
+  expect(screen.getByText('les sous-titres (m.)')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /practice passé composé/i })).toHaveAttribute('href', '/topics/passe-compose');
   expect(screen.getByRole('link', { name: /back to the grammar library/i })).toHaveAttribute('href', '/library');
 });
@@ -137,7 +144,7 @@ test('shows an empty vocabulary category with a way back', () => {
   expect(screen.getByRole('link', { name: /back to vocabulary/i })).toHaveAttribute('href', '/vocabulary');
 });
 
-test('the Passé composé topic lists both of its games', () => {
+test('the Passé composé topic lists all six of its games', () => {
   window.history.replaceState(null, '', '/topics/passe-compose');
   renderApp();
 
@@ -148,12 +155,20 @@ test('the Passé composé topic lists both of its games', () => {
   const catalog = within(screen.getByRole('region', { name: /choose a game/i }));
   expect(catalog.getByRole('link', { name: /open the passé composé/i })).toHaveAttribute('href', '/games/passe-compose');
   expect(catalog.getByRole('link', { name: /open fill in yesterday/i })).toHaveAttribute('href', '/games/passe-compose-match');
-  expect(catalog.getAllByRole('link')).toHaveLength(2);
+  expect(catalog.getByRole('link', { name: /open complete the verb/i })).toHaveAttribute('href', '/games/passe-compose-fill');
+  expect(catalog.getByRole('link', { name: /open avoir or être/i })).toHaveAttribute('href', '/games/passe-compose-choice');
+  expect(catalog.getByRole('link', { name: /open translate yesterday/i })).toHaveAttribute('href', '/games/passe-compose-translate');
+  expect(catalog.getByRole('link', { name: /open match the halves/i })).toHaveAttribute('href', '/games/passe-compose-halves');
+  expect(catalog.getAllByRole('link')).toHaveLength(6);
 });
 
 test.each([
   ['/games/passe-compose', 'The passé composé', 'Passé composé', '/topics/passe-compose'],
-  ['/games/passe-compose-match', 'Fill in yesterday', 'Passé composé', '/topics/passe-compose']
+  ['/games/passe-compose-match', 'Fill in yesterday', 'Passé composé', '/topics/passe-compose'],
+  ['/games/passe-compose-fill', 'Complete the verb', 'Passé composé', '/topics/passe-compose'],
+  ['/games/passe-compose-choice', 'Avoir or être?', 'Passé composé', '/topics/passe-compose'],
+  ['/games/passe-compose-translate', 'Translate yesterday', 'Passé composé', '/topics/passe-compose'],
+  ['/games/passe-compose-halves', 'Match the halves', 'Passé composé', '/topics/passe-compose']
 ])('opens %s directly and links back to its topic', (path, title, topic, topicUrl) => {
   window.history.replaceState(null, '', path);
   renderApp();
