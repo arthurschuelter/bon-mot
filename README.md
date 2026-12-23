@@ -51,7 +51,7 @@ PROJECT.md               Product and development documentation
 | `/topics/:topicSlug` | Topic hub listing that topic's games |
 | `/games/:gameSlug` | Playable game or the shared game placeholder |
 | `/library` | Grammar reference library index |
-| `/library/:topicSlug` | Grammar reference entry with pattern, key points, example, tip, and a practice link |
+| `/library/:topicSlug` | Grammar reference entry with pattern, key points, example, tip, full theory, and a practice link |
 | `/vocabulary` | Vocabulary theme index |
 | `/vocabulary/:categorySlug` | Vocabulary category page, empty for now |
 
@@ -70,4 +70,4 @@ npm test -- --watchAll=false
 npm run typecheck
 ```
 
-Tests use React Testing Library and cover the practice room, topic and game routes, the grammar library index and dedicated reference entries, vocabulary themes and category pages, both playable games, sidebar behavior, not-found states, and interface translations. The GitHub Actions workflow in [`.github/workflows/test.yml`](.github/workflows/test.yml) runs type checking and the full test suite on every push to `main` and every pull request.
+Tests use React Testing Library and cover the practice room, topic and game routes, the grammar library index and dedicated reference entries (including theory tables and examples), vocabulary themes and category pages, all six passé composé games, sidebar behavior, not-found states, and interface translations. The GitHub Actions workflow in [`.github/workflows/test.yml`](.github/workflows/test.yml) runs type checking and the full test suite on every push to `main` and every pull request.

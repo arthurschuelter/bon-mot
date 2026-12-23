@@ -1,15 +1,19 @@
 # Bon Mot project documentation
 
-Bon Mot is a small French-learning web app built around short, approachable grammar practice games. Learners browse topics in the practice room and open a topic to see its games. The two passé composé games are playable and currently the only entries in the game catalog. A grammar reference library explains each topic on its own page, and a vocabulary library introduces themes for future word lists.
+Bon Mot is a small French-learning web app built around short, approachable grammar practice games. Learners browse topics in the practice room and open a topic to see its games. The six passé composé games are playable and currently the only entries in the game catalog. A grammar reference library explains each topic on its own page, and a vocabulary library introduces themes for future word lists.
 
 ## Current experience
 
 - A responsive practice-room home page with a topic catalog and filters for past tenses, verb forms, and grammar.
-- Six topic hubs under `/topics/:topicSlug`. The Passé composé hub lists both playable games at `/topics/passe-compose`; the other topics show the no-games state until their games are added.
+- Six topic hubs under `/topics/:topicSlug`. The Passé composé hub lists all six playable games at `/topics/passe-compose`; the other topics show the no-games state until their games are added.
 - A playable passé composé sentence builder at `/games/passe-compose`: learners fill two blanks (subject + helper verb, then past participle) from word tiles, get a hint and a second try when wrong, and see a review at the end. Its sentences live in `src/data/passeCompose.ts`.
 - A playable passé composé matching game at `/games/passe-compose-match`: learners drag (or tap) conjugated verbs from a bank, including a couple of wrong forms, into the blanks of several sentences at once, check them together, and get hints and a second try for misses. Its sentences live in `src/data/passeComposeMatch.ts`.
+- A fill-in-the-blank game at `/games/passe-compose-fill`: learners type the auxiliary and past participle for sentences drawn from the regular, irregular, être and pronominal exercises. Its questions live in `src/data/passeComposeFill.ts`.
+- A translation game at `/games/passe-compose-translate`: learners turn English prompts into full French passé composé sentences, with slash-separated source alternatives accepted. Its prompts live in `src/data/passeComposeTranslate.ts`.
+- A multiple-choice game at `/games/passe-compose-choice`: learners choose the correct avoir or être form for verbs whose auxiliary depends on whether they have a direct object. Its questions live in `src/data/passeComposeChoice.ts`.
+- A match-the-halves game at `/games/passe-compose-halves`: learners pair each passé composé beginning with its ending from a tile bank. Its pairs live in `src/data/passeComposeHalves.ts`.
 - A shared game placeholder for catalog entries without a playable component yet.
-- A grammar reference library at `/library`: six topic cards, each linking to its own reference page at `/library/:topicSlug`. Entry pages show the pattern, numbered key points, a French example with a localized translation, a tip, a link to practice the topic at `/topics/:topicSlug`, and a way back to the library.
+- A grammar reference library at `/library`: six topic cards, each linking to its own reference page at `/library/:topicSlug`. Entry pages show the pattern, numbered key points, a French example with a localized translation, a tip, the full reference theory (localized headings, paragraphs, lists, tables and example sentences), a link to practice the topic at `/topics/:topicSlug`, and a way back to the library. The Passé composé reference covers lessons T01–T09 and the “au cinéma” vocabulary.
 - A vocabulary library at `/vocabulary`: theme cards for everyday life, food and drink, travel, home and family, work and study, and nature and weather. Each card opens its own `/vocabulary/:categorySlug` page, which intentionally shows an empty placeholder for now.
 - A language selector in the page header switches the interface between English, Portuguese, and French. The choice is remembered in the browser. French examples and exercise sentences stay in French; explanations, labels, and interface copy are localized.
 - A warm visual system documented in [DESIGN_STYLE.md](DESIGN_STYLE.md).
