@@ -56,42 +56,100 @@ export const en: Messages = {
     sectionEmphasis: 'reference.',
     openEntry: (title) => `Open the ${title} reference`,
     practiceLabel: (title) => `Practice ${title}`,
+    readLabel: 'Read the reference',
+    detail: {
+      patternLabel: 'Pattern',
+      pointsLabel: 'Key points',
+      exampleLabel: 'In use',
+      tipLabel: 'Remember',
+      practiceLead: 'Ready to put it into practice? Play the matching game for this topic.',
+      practiceCta: (title) => `Practice ${title}`,
+      backToLibrary: 'Back to the grammar library'
+    },
     entries: {
       'passe-compose': {
         title: 'Passé composé',
         summary: 'The completed past: avoir or être in the present, followed by a past participle.',
         example: 'Hier, j’ai fini mon livre.',
-        level: 'A2'
+        exampleTranslation: 'Yesterday I finished my book.',
+        level: 'A2',
+        pattern: 'subject + avoir / être + past participle',
+        points: [
+          'Most verbs use avoir: j’ai fini, tu as mangé.',
+          'Movement and reflexive verbs use être, and the participle agrees: elle est allée, nous nous sommes levés.',
+          'The participle of -er verbs ends in -é: parler → parlé.'
+        ],
+        tip: 'Ask who is doing the action and whether the verb is one of the être verbs before you build the sentence.'
       },
       imparfait: {
         title: 'Imparfait',
         summary: 'The background past: habits, descriptions, and actions that used to happen.',
         example: 'Quand j’étais petit, je lisais chaque soir.',
-        level: 'A2'
+        exampleTranslation: 'When I was little, I read every evening.',
+        level: 'A2',
+        pattern: 'nous present stem + -ais, -ais, -ait, -ions, -iez, -aient',
+        points: [
+          'Use it for habits in the past: je lisais chaque soir.',
+          'Use it to describe the background of a story: il faisait beau.',
+          'The only exception is être: j’étais, tu étais, il était.'
+        ],
+        tip: 'Think of the imparfait as the setting; the passé composé is what happened in it.'
       },
       'past-tense-mix': {
         title: 'Passé composé vs. imparfait',
         summary: 'Choose the tense by asking whether the action is a completed event or the scene around it.',
         example: 'Je lisais quand le téléphone a sonné.',
-        level: 'B1'
+        exampleTranslation: 'I was reading when the phone rang.',
+        level: 'B1',
+        pattern: 'background in imparfait + event in passé composé',
+        points: [
+          'Use the imparfait for what was going on or used to happen.',
+          'Use the passé composé for the completed action that moved the story forward.',
+          'Words like quand, soudain, and tout à coup often point to the completed event.'
+        ],
+        tip: 'Ask: is this the scene or the event? The scene takes the imparfait.'
       },
       'present-tense': {
         title: 'Present tense',
         summary: 'Regular and common irregular verbs for things happening now, habits, and general truths.',
         example: 'Nous prenons le café chaque matin.',
-        level: 'A1'
+        exampleTranslation: 'We have coffee every morning.',
+        level: 'A1',
+        pattern: 'subject + present-tense verb',
+        points: [
+          'Regular -er verbs drop -er and add -e, -es, -e, -ons, -ez, -ent.',
+          'Use the present for what is happening now, habits, and general truths.',
+          'Common irregulars: être, avoir, aller, faire, prendre.'
+        ],
+        tip: 'The -ent ending in ils parlent is silent; listen for the stem instead.'
       },
       agreement: {
         title: 'Adjective agreement',
         summary: 'Adjectives follow the noun’s gender and number, with a few irregular forms to learn.',
         example: 'Une petite maison, des jardins fleuris.',
-        level: 'A1'
+        exampleTranslation: 'A little house, flowering gardens.',
+        level: 'A1',
+        pattern: 'noun + adjective (same gender and number)',
+        points: [
+          'Most adjectives add -e for feminine and -s for plural: petite, petits, petites.',
+          'Adjectives ending in -e stay the same in the feminine: un livre utile, une idée utile.',
+          'Some irregular forms: beau/belle, vieux/vieille, blanc/blanche.'
+        ],
+        tip: 'Find the noun first, then match the adjective to its gender and number.'
       },
       pronouns: {
         title: 'Pronouns',
         summary: 'Replace people and things with direct, indirect, and stressed pronouns.',
         example: 'Je le vois demain.',
-        level: 'A2'
+        exampleTranslation: 'I see him tomorrow.',
+        level: 'A2',
+        pattern: 'subject + pronoun + verb',
+        points: [
+          'Direct objects (le, la, les) replace the thing being acted on: je le vois.',
+          'Indirect objects (lui, leur) replace à + person: je lui parle.',
+          'Stressed pronouns (moi, toi, lui, elle, nous, vous, eux, elles) follow a preposition or stand alone.'
+        ],
+        tip: 'Ask the verb “who or what?” for a direct object, and “to whom?” for an indirect one.'
       }
     }
   },
@@ -142,8 +200,10 @@ export const en: Messages = {
     topic: "We couldn't find that topic.",
     practice: "We couldn't find that practice.",
     vocabulary: "We couldn't find that vocabulary category.",
+    libraryEntry: "We couldn't find that reference entry.",
     back: 'Back to the practice room',
-    backVocabulary: 'Back to vocabulary'
+    backVocabulary: 'Back to vocabulary',
+    backLibrary: 'Back to the grammar library'
   },
   catalog: {
     categories: {

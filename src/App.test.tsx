@@ -68,7 +68,7 @@ test('lists topic hubs and filters them by category', () => {
   expect(catalog.getAllByRole('link')).toHaveLength(6);
 });
 
-test('opens the grammar library and links each reference to practice', () => {
+test('opens the grammar library and links each reference to its entry page', () => {
   window.history.replaceState(null, '', '/library');
   renderApp();
 
@@ -82,7 +82,34 @@ test('opens the grammar library and links each reference to practice', () => {
 
   const library = within(screen.getByRole('region', { name: /browse the reference/i }));
   expect(library.getAllByRole('link')).toHaveLength(6);
-  expect(library.getByRole('link', { name: /open the passé composé reference/i })).toHaveAttribute('href', '/topics/passe-compose');
+  expect(library.getByRole('link', { name: /open the passé composé reference/i })).toHaveAttribute('href', '/library/passe-compose');
+});
+
+test('opens a dedicated grammar reference entry page with a link to practice', () => {
+  window.history.replaceState(null, '', '/library/passe-compose');
+  renderApp();
+
+  expect(screen.getByRole('heading', { level: 1, name: 'Passé composé' })).toBeInTheDocument();
+  const navigation = within(screen.getByRole('navigation', { name: /main navigation/i }));
+  expect(navigation.getByRole('link', { name: /grammar library/i })).toHaveAttribute('aria-current', 'page');
+
+  const breadcrumb = within(screen.getByRole('navigation', { name: /breadcrumb/i }));
+  expect(breadcrumb.getByRole('link', { name: /grammar library/i })).toHaveAttribute('href', '/library');
+
+  const points = within(screen.getByRole('region', { name: /key points/i }));
+  expect(points.getAllByRole('listitem')).toHaveLength(3);
+  expect(screen.getByText('subject + avoir / être + past participle')).toBeInTheDocument();
+  expect(screen.getByText('Yesterday I finished my book.')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /practice passé composé/i })).toHaveAttribute('href', '/topics/passe-compose');
+  expect(screen.getByRole('link', { name: /back to the grammar library/i })).toHaveAttribute('href', '/library');
+});
+
+test('shows a not-found screen for an unknown grammar reference entry', () => {
+  window.history.replaceState(null, '', '/library/unknown');
+  renderApp();
+
+  expect(screen.getByText("We couldn't find that reference entry.")).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /back to the grammar library/i })).toHaveAttribute('href', '/library');
 });
 
 test('opens the vocabulary library and links each category to its page', () => {

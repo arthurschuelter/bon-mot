@@ -83,9 +83,21 @@ test('translates the grammar library', () => {
   userEvent.click(screen.getByRole('button', { name: 'Português' }));
 
   expect(screen.getByRole('heading', { level: 1, name: /biblioteca de gramática/i })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Abrir a ficha de Passé composé' })).toHaveAttribute('href', '/topics/passe-compose');
+  expect(screen.getByRole('link', { name: 'Abrir a ficha de Passé composé' })).toHaveAttribute('href', '/library/passe-compose');
   const navigation = within(screen.getByRole('navigation', { name: 'Navegação principal' }));
   expect(navigation.getByRole('link', { name: 'Gramática' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('translates a grammar reference entry', () => {
+  window.history.replaceState(null, '', '/library/passe-compose');
+  renderApp();
+
+  userEvent.click(screen.getByRole('button', { name: 'Português' }));
+
+  expect(screen.getByRole('heading', { level: 1, name: 'Passé composé' })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Pontos principais' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Praticar Passé composé' })).toHaveAttribute('href', '/topics/passe-compose');
+  expect(screen.getByRole('link', { name: /voltar à biblioteca de gramática/i })).toHaveAttribute('href', '/library');
 });
 
 test('translates the vocabulary library', () => {

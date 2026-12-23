@@ -18,3 +18,7 @@ export type TopicSlug = Topic['slug'];
 export function topicPath(slug: TopicSlug) {
   return `/topics/${slug}`;
 }
+
+export function libraryEntryPath(slug: TopicSlug) {
+  return `/library/${slug}`;
+}

@@ -4,7 +4,7 @@ import Icon from '../../components/Icon';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import * as L from '../../components/Layout.styles';
 import Sidebar from '../../components/Sidebar';
-import { topicPath, topics } from '../../data/topics';
+import { libraryEntryPath, topics } from '../../data/topics';
 import { useI18n } from '../../i18n';
 import * as S from './LibraryPage.styles';
 
@@ -32,7 +32,7 @@ export default function LibraryPage() {
             {topics.map(({ slug, icon, tone, category }) => {
               const entry = copy.library.entries[slug];
               return (
-                <S.LibraryCard key={slug} href={topicPath(slug)} aria-label={copy.library.openEntry(entry.title)}>
+                <S.LibraryCard key={slug} href={libraryEntryPath(slug)} aria-label={copy.library.openEntry(entry.title)}>
                   <S.CardTop>
                     <GameIcon $tone={tone}><Icon name={icon} size={20} /></GameIcon>
                     <S.Level>{entry.level}</S.Level>
@@ -42,7 +42,7 @@ export default function LibraryPage() {
                   <S.Summary>{entry.summary}</S.Summary>
                   <S.Example>{entry.example}</S.Example>
                   <S.CardBottom>
-                    <S.Practice>{copy.library.practiceLabel(entry.title)} <Icon name="arrow" size={14} /></S.Practice>
+                    <S.Practice>{copy.library.readLabel} <Icon name="arrow" size={14} /></S.Practice>
                   </S.CardBottom>
                 </S.LibraryCard>
               );

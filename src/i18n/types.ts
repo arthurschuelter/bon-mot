@@ -23,7 +23,11 @@ export interface LibraryEntryCopy {
   title: string;
   summary: string;
   example: string;
+  exampleTranslation: string;
   level: string;
+  pattern: string;
+  points: string[];
+  tip: string;
 }
 
 export interface LibraryMessages {
@@ -36,6 +40,16 @@ export interface LibraryMessages {
   sectionEmphasis: string;
   openEntry: (title: string) => string;
   practiceLabel: (title: string) => string;
+  readLabel: string;
+  detail: {
+    patternLabel: string;
+    pointsLabel: string;
+    exampleLabel: string;
+    tipLabel: string;
+    practiceLead: string;
+    practiceCta: (title: string) => string;
+    backToLibrary: string;
+  };
   entries: Record<TopicSlug, LibraryEntryCopy>;
 }
 
@@ -206,8 +220,10 @@ export interface Messages {
     topic: string;
     practice: string;
     vocabulary: string;
+    libraryEntry: string;
     back: string;
     backVocabulary: string;
+    backLibrary: string;
   };
   catalog: CatalogMessages;
   common: CommonMessages;

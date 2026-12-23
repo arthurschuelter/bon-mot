@@ -56,42 +56,100 @@ export const fr: Messages = {
     sectionEmphasis: 'fiches.',
     openEntry: (title) => `Ouvrir la fiche ${title}`,
     practiceLabel: (title) => `Pratiquer ${title}`,
+    readLabel: 'Lire la fiche',
+    detail: {
+      patternLabel: 'Structure',
+      pointsLabel: 'Points clés',
+      exampleLabel: 'En contexte',
+      tipLabel: 'À retenir',
+      practiceLead: 'Prêt à mettre en pratique ? Lancez le jeu associé à ce point.',
+      practiceCta: (title) => `Pratiquer ${title}`,
+      backToLibrary: 'Retour à la bibliothèque de grammaire'
+    },
     entries: {
       'passe-compose': {
         title: 'Passé composé',
         summary: 'Le passé accompli : avoir ou être au présent, suivi d’un participe passé.',
         example: 'Hier, j’ai fini mon livre.',
-        level: 'A2'
+        exampleTranslation: 'Hier, j’ai terminé mon livre.',
+        level: 'A2',
+        pattern: 'sujet + avoir / être + participe passé',
+        points: [
+          'La plupart des verbes utilisent avoir : j’ai fini, tu as mangé.',
+          'Les verbes de mouvement et les verbes pronominaux utilisent être, et le participe s’accorde : elle est allée, nous nous sommes levés.',
+          'Le participe des verbes en -er se termine par -é : parler → parlé.'
+        ],
+        tip: 'Demandez-vous qui fait l’action et si le verbe prend être avant de construire la phrase.'
       },
       imparfait: {
         title: 'Imparfait',
         summary: 'Le passé du décor : habitudes, descriptions et actions qui se répétaient.',
         example: 'Quand j’étais petit, je lisais chaque soir.',
-        level: 'A2'
+        exampleTranslation: 'Quand j’étais petit, je lisais chaque soir.',
+        level: 'A2',
+        pattern: 'radical de nous au présent + -ais, -ais, -ait, -ions, -iez, -aient',
+        points: [
+          'Employez-le pour les habitudes passées : je lisais chaque soir.',
+          'Employez-le pour décrire le décor d’une histoire : il faisait beau.',
+          'Seule exception : être → j’étais, tu étais, il était.'
+        ],
+        tip: 'Voyez l’imparfait comme le décor ; le passé composé est ce qui s’y passe.'
       },
       'past-tense-mix': {
         title: 'Passé composé vs. imparfait',
         summary: 'Choisissez le temps selon que l’action est un événement terminé ou le décor autour d’elle.',
         example: 'Je lisais quand le téléphone a sonné.',
-        level: 'B1'
+        exampleTranslation: 'Je lisais quand le téléphone a sonné.',
+        level: 'B1',
+        pattern: 'décor à l’imparfait + événement au passé composé',
+        points: [
+          'L’imparfait sert à ce qui était en cours ou se répétait.',
+          'Le passé composé sert à l’action achevée qui fait avancer le récit.',
+          'Des mots comme quand, soudain ou tout à coup annoncent souvent l’événement achevé.'
+        ],
+        tip: 'Demandez-vous : est-ce le décor ou l’événement ? Le décor prend l’imparfait.'
       },
       'present-tense': {
         title: 'Présent',
         summary: 'Les verbes réguliers et les irréguliers courants pour le présent, les habitudes et les vérités générales.',
         example: 'Nous prenons le café chaque matin.',
-        level: 'A1'
+        exampleTranslation: 'Nous prenons le café chaque matin.',
+        level: 'A1',
+        pattern: 'sujet + verbe au présent',
+        points: [
+          'Les verbes réguliers en -er perdent -er et prennent -e, -es, -e, -ons, -ez, -ent.',
+          'Le présent sert à ce qui se passe maintenant, aux habitudes et aux vérités générales.',
+          'Irréguliers fréquents : être, avoir, aller, faire, prendre.'
+        ],
+        tip: 'Le -ent de ils parlent ne se prononce pas ; écoutez plutôt le radical.'
       },
       agreement: {
         title: 'Accord des adjectifs',
         summary: 'L’adjectif s’accorde en genre et en nombre avec le nom, avec quelques formes irrégulières.',
         example: 'Une petite maison, des jardins fleuris.',
-        level: 'A1'
+        exampleTranslation: 'Une petite maison, des jardins fleuris.',
+        level: 'A1',
+        pattern: 'nom + adjectif (même genre et même nombre)',
+        points: [
+          'La plupart des adjectifs ajoutent -e au féminin et -s au pluriel : petite, petits, petites.',
+          'Les adjectifs en -e ne changent pas au féminin : un livre utile, une idée utile.',
+          'Formes irrégulières : beau/belle, vieux/vieille, blanc/blanche.'
+        ],
+        tip: 'Repérez d’abord le nom, puis accordez l’adjectif en genre et en nombre.'
       },
       pronouns: {
         title: 'Pronoms',
         summary: 'Remplacez les personnes et les choses par des pronoms directs, indirects ou toniques.',
         example: 'Je le vois demain.',
-        level: 'A2'
+        exampleTranslation: 'Je le vois demain.',
+        level: 'A2',
+        pattern: 'sujet + pronom + verbe',
+        points: [
+          'Les objets directs (le, la, les) remplacent la chose qui subit l’action : je le vois.',
+          'Les objets indirects (lui, leur) remplacent à + personne : je lui parle.',
+          'Les pronoms toniques (moi, toi, lui, elle, nous, vous, eux, elles) suivent une préposition ou s’emploient seuls.'
+        ],
+        tip: 'Demandez au verbe « qui ou quoi ? » pour l’objet direct, et « à qui ? » pour l’objet indirect.'
       }
     }
   },
@@ -142,8 +200,10 @@ export const fr: Messages = {
     topic: "Nous n'avons pas trouvé ce sujet.",
     practice: "Nous n'avons pas trouvé cet exercice.",
     vocabulary: "Nous n'avons pas trouvé cette catégorie de vocabulaire.",
+    libraryEntry: "Nous n'avons pas trouvé cette fiche de référence.",
     back: 'Retour à la salle de pratique',
-    backVocabulary: 'Retour au vocabulaire'
+    backVocabulary: 'Retour au vocabulaire',
+    backLibrary: 'Retour à la bibliothèque de grammaire'
   },
   catalog: {
     categories: {

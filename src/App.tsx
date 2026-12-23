@@ -8,6 +8,7 @@ import { useI18n } from './i18n';
 import HomePage from './pages/home/HomePage';
 import TopicPage from './pages/topics/TopicPage';
 import LibraryPage from './pages/library/LibraryPage';
+import LibraryEntryPage from './pages/library/LibraryEntryPage';
 import VocabularyPage from './pages/vocabulary/VocabularyPage';
 import VocabularyCategoryPage from './pages/vocabulary/VocabularyCategoryPage';
 import GamePlaceholder from './pages/games/GamePlaceholder';
@@ -33,6 +34,23 @@ function App() {
   const { copy } = useI18n();
   const { pathname } = window.location;
   if (pathname === '/library' || pathname === '/library/') return <LibraryPage />;
+
+  const libraryMatch = pathname.match(/^\/library\/([^/]+)\/?$/);
+  if (libraryMatch) {
+    const slug = decodeSlug(libraryMatch[1]);
+    const topic = topics.find(item => item.slug === slug);
+    if (!topic) {
+      return (
+        <P.PlaceholderPage>
+          <P.PlaceholderTopbar><LanguageSwitcher /></P.PlaceholderTopbar>
+          <p>{copy.notFound.libraryEntry}</p>
+          <a href="/library">{copy.notFound.backLibrary}</a>
+        </P.PlaceholderPage>
+      );
+    }
+    return <LibraryEntryPage topic={topic} />;
+  }
+
   if (pathname === '/vocabulary' || pathname === '/vocabulary/') return <VocabularyPage />;
 
   const vocabularyMatch = pathname.match(/^\/vocabulary\/([^/]+)\/?$/);

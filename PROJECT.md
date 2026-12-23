@@ -10,7 +10,7 @@ Bon Mot is a small French-learning web app built around short, approachable gram
 - A playable passé composé matching game at `/games/passe-compose-match`: learners drag (or tap) conjugated verbs from a bank, including a couple of wrong forms, into the blanks of several sentences at once, check them together, and get hints and a second try for misses. Its sentences live in `src/data/passeComposeMatch.ts`.
 - A language selector in the page header switches the interface between English, Portuguese, and French. The choice is remembered in the browser; the exercise sentences and grammar content stay in their original language.
 - A shared game placeholder that shows a game's title, category, level, and description until its interactive experience is implemented.
-- A grammar reference library at `/library`: short explanations and example sentences for each practice topic, with cards that link to the matching topic hub.
+- A grammar reference library at `/library`: short explanations and example sentences for each practice topic. Each card opens its own reference page at `/library/:topicSlug` with a pattern, key points, an example, a tip, and a link to practice the topic.
 - A vocabulary library at `/vocabulary`: theme cards for everyday life, food, travel, home, work, and nature. Each category has its own empty page for now, ready for word lists and practice later.
 - A warm visual system documented in [DESIGN_STYLE.md](DESIGN_STYLE.md).
 
@@ -77,7 +77,7 @@ All interface styles use `styled-components`. There is no page-level `App.css`.
 The interface is localized without an external dependency:
 
 - `src/i18n/types.ts` defines the supported `locales` and the typed `Messages` shape. Every dictionary must implement all keys, so a missing translation fails type checking.
-- `src/i18n/en.ts`, `src/i18n/pt.ts`, and `src/i18n/fr.ts` hold interface copy plus localized catalog titles, descriptions, and levels.
+- `src/i18n/en.ts`, `src/i18n/pt-br.ts`, and `src/i18n/fr.ts` hold interface copy plus localized catalog titles, descriptions, and levels.
 - `src/i18n/index.tsx` registers each locale, restores and saves the preference in `localStorage`, and keeps the document's `lang` attribute in sync. Components read copy through `useI18n()`.
 - `src/data` keeps structural catalog data (slugs, categories, icons, and tones); display text lives with the dictionaries.
 - `LanguageSwitcher` is rendered in the page header on every route.
