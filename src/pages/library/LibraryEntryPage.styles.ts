@@ -217,6 +217,175 @@ export const PracticeLink = styled.a`
   }
 `;
 
+export const Theory = styled.section`
+  padding: 34px 0 10px;
+  border-top: 1px solid var(--line);
+`;
+
+export const TheoryEyebrow = styled.h2`
+  margin: 0 0 18px;
+  color: #9a9d93;
+  font: 9px var(--mono);
+  letter-spacing: .9px;
+  text-transform: uppercase;
+`;
+
+export const TheorySections = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const TheorySection = styled.section`
+  padding: 22px 23px 24px;
+  border: 1px solid #e8e7df;
+  border-radius: 12px;
+  background: #fffefa;
+`;
+
+export const SectionTitle = styled.h3`
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #3e433b;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.2px;
+`;
+
+export const SectionNumber = styled.span`
+  flex: none;
+  color: #a8654e;
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+`;
+
+export const BlockText = styled.p`
+  margin: 0 0 12px;
+  color: #5f655b;
+  font-size: 14px;
+  line-height: 1.7;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+export const BlockHeading = styled.h4`
+  margin: 20px 0 10px;
+  color: #3e433b;
+  font-size: 14px;
+  font-weight: 600;
+
+  &:first-child {
+    margin-top: 0;
+  }
+`;
+
+export const BlockList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-left: 18px;
+  color: #5f655b;
+  font-size: 14px;
+  line-height: 1.65;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+export const TableWrap = styled.div`
+  margin: 0 0 12px;
+  overflow-x: auto;
+  border: 1px solid #e9e8e0;
+  border-radius: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+export const Table = styled.table`
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.55;
+
+  th,
+  td {
+    padding: 10px 13px;
+    border-bottom: 1px solid #f0efe9;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f7f6f0;
+    color: #6f7668;
+    font: 9px var(--mono);
+    letter-spacing: .7px;
+    text-transform: uppercase;
+  }
+
+  tbody th {
+    background: transparent;
+    color: #3e433b;
+    font: 500 13px var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  td {
+    color: #5f655b;
+  }
+
+  td:first-child {
+    color: #3e433b;
+  }
+
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: 0;
+  }
+`;
+
+export const ExampleList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+export const ExampleItem = styled.li`
+  padding: 1px 0 1px 14px;
+  border-left: 2px solid #d3dccb;
+`;
+
+export const ExampleFrench = styled.span`
+  display: block;
+  color: #455a43;
+  font: italic 17px/1.5 var(--serif);
+`;
+
+export const ExampleTranslation = styled.span`
+  display: block;
+  margin-top: 2px;
+  color: #92958c;
+  font-size: 12px;
+  line-height: 1.55;
+`;
+
 export const FooterNav = styled.div`
   padding: 0 0 36px;
 `;

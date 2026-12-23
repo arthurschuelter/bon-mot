@@ -6,7 +6,53 @@ import Sidebar from '../../components/Sidebar';
 import { topicPath } from '../../data/topics';
 import type { Topic } from '../../data/topics';
 import { useI18n } from '../../i18n';
+import type { LibraryBlock } from '../../i18n/types';
 import * as S from './LibraryEntryPage.styles';
+
+function Block({ block }: { block: LibraryBlock }) {
+  switch (block.type) {
+    case 'paragraph':
+      return <S.BlockText>{block.text}</S.BlockText>;
+    case 'heading':
+      return <S.BlockHeading>{block.text}</S.BlockHeading>;
+    case 'list':
+      return (
+        <S.BlockList>
+          {block.items.map((item) => <li key={item}>{item}</li>)}
+        </S.BlockList>
+      );
+    case 'table':
+      return (
+        <S.TableWrap>
+          <S.Table>
+            <thead>
+              <tr>{block.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row.join('|')}>
+                  {row.map((cell, index) => index === 0
+                    ? <th key={cell} scope="row">{cell}</th>
+                    : <td key={`${cell}-${index}`}>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </S.Table>
+        </S.TableWrap>
+      );
+    case 'examples':
+      return (
+        <S.ExampleList>
+          {block.items.map((item) => (
+            <S.ExampleItem key={item.french}>
+              <S.ExampleFrench>{item.french}</S.ExampleFrench>
+              <S.ExampleTranslation>{item.translation}</S.ExampleTranslation>
+            </S.ExampleItem>
+          ))}
+        </S.ExampleList>
+      );
+  }
+}
 
 export default function LibraryEntryPage({ topic }: { topic: Topic }) {
   const { copy } = useI18n();
@@ -71,6 +117,22 @@ export default function LibraryEntryPage({ topic }: { topic: Topic }) {
             </S.PracticeCard>
           </S.SideColumn>
         </S.EntryBody>
+        {entry.theory && (
+          <S.Theory aria-labelledby="entry-theory-title">
+            <S.TheoryEyebrow id="entry-theory-title">{detail.theoryLabel}</S.TheoryEyebrow>
+            <S.TheorySections>
+              {entry.theory.map((section, index) => (
+                <S.TheorySection key={section.id} aria-labelledby={`${section.id}-title`}>
+                  <S.SectionTitle id={`${section.id}-title`}>
+                    <S.SectionNumber>{String(index + 1).padStart(2, '0')}</S.SectionNumber>
+                    {section.title}
+                  </S.SectionTitle>
+                  {section.blocks.map((block, blockIndex) => <Block key={`${section.id}-${blockIndex}`} block={block} />)}
+                </S.TheorySection>
+              ))}
+            </S.TheorySections>
+          </S.Theory>
+        )}
         <S.FooterNav>
           <S.BackLink href="/library">← {detail.backToLibrary}</S.BackLink>
         </S.FooterNav>
