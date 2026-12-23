@@ -42,6 +42,7 @@ Use accent colors sparingly. Supporting icon tints may use pale peach, lilac, mi
 - Separate major regions with fine horizontal rules instead of large blocks of color.
 - Use a clear sequence: small eyebrow or breadcrumb, prominent heading, short supporting text, then the primary content or action.
 - Cards should have a warm near-white surface, a fine neutral border, a modest radius (around 10px), and compact, consistent internal spacing. Keep card contents aligned and let the action or metadata sit at the bottom.
+- Reference pages pair an editorial intro with a calm pattern card, numbered key points, and quieter example and tip panels. Keep the French example in the serif italic treatment and its translation muted underneath.
 - Use simple, consistent outline icons with rounded strokes. Icons support labels and should not replace essential text.
 - Buttons and filter chips should be compact and understated. A selected control may use the garden green fill with white text; inactive controls use a transparent or paper surface with a fine border.
 - Use shadows only as a soft hover cue, not as the default way to separate every surface.
@@ -63,6 +64,8 @@ Use accent colors sparingly. Supporting icon tints may use pale peach, lilac, mi
 - Check that footer details, breadcrumbs, and decorative artwork do not crowd or overflow the viewport.
 
 ## Keep the style coherent
+
+Before adding a new screen, reuse existing page intros, card surfaces, metadata labels, and button treatments. New components should follow the color, typography, and spacing roles above rather than introducing a second visual language.
 
 ## Implementation
 

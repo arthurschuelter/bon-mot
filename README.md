@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/arthurschuelter/bon-mot/actions/workflows/test.yml/badge.svg)](https://github.com/arthurschuelter/bon-mot/actions/workflows/test.yml)
 
-Bon Mot is a calm, approachable French-learning web app built around short grammar practice games. Choose a topic in the practice room and practice with a quick activity — one little game at a time.
+Bon Mot is a calm, approachable French-learning web app built around short grammar practice games. Choose a topic in the practice room and practice with a quick activity — one little game at a time. A grammar reference library and vocabulary themes sit alongside the games for quieter study.
 
 ## Getting started
 
@@ -29,7 +29,7 @@ npm start
 public/                  HTML template and static assets
 src/
   components/            Shared UI components and their `.styles.ts` files
-  data/                  Topic and game catalogs plus exercise content
+  data/                  Structural topic, game, and vocabulary catalogs plus exercise content
   i18n/                  Language registry, typed message catalogs, and provider
   pages/home/            Practice room
   pages/topics/          Topic hubs
@@ -42,6 +42,20 @@ src/
 DESIGN_STYLE.md          Visual and interaction guidance
 PROJECT.md               Product and development documentation
 ```
+
+## Routes
+
+| Route | Screen |
+| --- | --- |
+| `/` | Practice room with the topic catalog and category filters |
+| `/topics/:topicSlug` | Topic hub listing that topic's games |
+| `/games/:gameSlug` | Playable game or the shared game placeholder |
+| `/library` | Grammar reference library index |
+| `/library/:topicSlug` | Grammar reference entry with pattern, key points, example, tip, and a practice link |
+| `/vocabulary` | Vocabulary theme index |
+| `/vocabulary/:categorySlug` | Vocabulary category page, empty for now |
+
+Unknown topic, game, library entry, and vocabulary category URLs show a not-found screen with a link back to the relevant section.
 
 ## Styling
 
@@ -56,4 +70,4 @@ npm test -- --watchAll=false
 npm run typecheck
 ```
 
-Tests use React Testing Library and cover the practice room, topic and game routes, the grammar and vocabulary libraries, both playable games, sidebar behavior, and interface translations. The GitHub Actions workflow in [`.github/workflows/test.yml`](.github/workflows/test.yml) runs type checking and the full test suite on every push to `main` and every pull request.
+Tests use React Testing Library and cover the practice room, topic and game routes, the grammar library index and dedicated reference entries, vocabulary themes and category pages, both playable games, sidebar behavior, not-found states, and interface translations. The GitHub Actions workflow in [`.github/workflows/test.yml`](.github/workflows/test.yml) runs type checking and the full test suite on every push to `main` and every pull request.
