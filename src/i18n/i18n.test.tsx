@@ -43,7 +43,7 @@ test('switches the interface to Portuguese and remembers the choice', () => {
   expect(screen.getByRole('button', { name: 'Português' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: 'Recolher barra lateral' })).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('button', { name: /todos os tópicos/i })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Abrir Passé composé' })).toHaveTextContent('2 jogos');
+  expect(screen.getByRole('link', { name: 'Abrir Passé composé' })).toHaveTextContent('6 jogos');
   expect(document.documentElement.lang).toBe('pt');
   expect(document.title).toBe('Bon Mot — Prática de francês, um joguinho de cada vez');
   expect(window.localStorage.getItem('bon-mot.locale')).toBe('pt');
